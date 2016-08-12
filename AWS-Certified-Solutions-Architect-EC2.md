@@ -51,6 +51,7 @@ Types:
 Setting up a EC2 Instance:
 * Turn on Terminate Prevention so you cannot terminate an instance without shutting this option off manually.
 * Delete on Termination tells AWS to delete the instance if terminated
+* You can only assign a IAM role at EC2 initialization!
 * Root device volume not encrypted by default. Must be done by third party tool (linux encryption or something)
 * Adding additional disks DOES allow you to encrypt
 * Tag the instance for billing help
@@ -101,3 +102,22 @@ Under AMIs -> Select AMI and Choose Image Properties to set permissions on AMI.
 * Healthy Threshold - how many times it must pass consecutively to be brought back online
 * Unhealthy threshold - how many times it must fail to be taken out
 * Never given static IP address. Always uses their own DNS name.
+
+## Cloud Watch
+* Default monitoring is at 5 minute frequency. Detailed monitoring monitors every 1 minute but incurs extra cost
+* Create a CloudWatch Dashboard in order to add new graphs. 
+* Memory is not available as a widget!
+
+* CloudWatch Events can trigger other services to perform some action based on other events
+
+* CloudWatch Logs send logs from application logs or system logs in an instance to CloudWatch. Aggregate, monitor and store. 
+
+* CloudWatch Alarms
+ * Setup metrics to monitor for then alert with notifications AND/OR take an action
+ * If an instance has had low CPU utilization for one day, terminate it. 
+
+## AWS CLI
+* Use `aws` on the command line (amazon AMI instances have by default)
+* You will have to create a user and use their credentials (secret key and ID) if you did not provision a IAM Role for the EC2 device to have access to the specific service. You would have also needed to give that specific user the correct IAM Role for the specific service access level. 
+  * These credentials can be entered on the command line with `aws configure` and are stored in `~/.aws/credentials`
+* Better way is to use IAM Roles for the EC2 Instance!
