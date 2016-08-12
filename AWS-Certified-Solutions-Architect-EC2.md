@@ -47,3 +47,51 @@ Types:
   *I/O intensive applications such as large relational or NoSQL databases. Use if you need more than 10,000 IOPS
 * Magnetic (Standard)
   * Lowest cost per gigabyte. infrequently accessed data and applications where lowest storage cost is important. File servers probably. 
+
+Setting up a EC2 Instance:
+* Turn on Terminate Prevention so you cannot terminate an instance without shutting this option off manually.
+* Delete on Termination tells AWS to delete the instance if terminated
+* Root device volume not encrypted by default. Must be done by third party tool (linux encryption or something)
+* Adding additional disks DOES allow you to encrypt
+* Tag the instance for billing help
+* Configuring Security Groups is like virtual firewall. Add rules you need.
+* Create new keys if you need to. Set the private key to 600. Connect as ec2-user@IP. sudo su (no passwd needed)
+* If you try to delete the instance it will delete your root EBS volume by default. 
+
+## Security Groups
+* Outbound allow all by default
+* Inbound deny all by default
+* Stateful so don't need to open outbound port specifically if you turn off outbound traffic for an incoming port that is allowed.
+* Changes take effect immediately.
+* Any number of EC2 instances behind security group.
+
+## Volumes vs Snapshots
+* Volumes exist on EBS: Virtual Hard Disk
+* Snapshots exist on S3
+ * Snapshots are point in time copies of Volumes. They are incremental so only blocks that have changed since your last snapshot are moved to S3. Initial snapshots take some time to create. 
+* Snapshots of encrypted volumes are encrypted automatically
+* You can restore a volume from a snapshot and you can deploy to a different EBS type. 
+* You can share snapshots but only if un-encrypted. Between other AWS accounts or public for world.
+
+* Snapshots on root devices **require that you stop the instance before taking the snapshot**! Or Amazon will do it anyways!
+
+## AMI - Amazon Machine Image
+Provides info required to launch a virtual server in the cloud. Specify which AMI to use when launching an instance. 
+* Template of the root volume for the instance ( OS, Apps, etc)
+* Launch permissions that control which AWS accounts can use the AMI to launch instances.
+* Block device mapping that specifies the volumes to attach to the instance when it is launched.
+
+Stored in S3 like a snapshot. They are regional but you can copy the AMI to other Regions.
+
+Create a snapshot of a root device. Then in snapshots, select the snapshot and choose Create Image. 
+
+Under AMIs -> Select AMI and Choose Image Properties to set permissions on AMI. 
+
+## AMI Types
+* EBS vs Instance store
+* EBS is durable, Instance store is ephemeral 
+* You can only attach additional Instance store volumes at instance creation.
+* EBS Volumes Root device is initialized from Amazon EBS snapshot
+* Instance Store Volumes root device is created from a template in Amazon S3 (so sometimes slower).
+* Instance Store instanced cannot be stopped. If the underlying host fails, you lose your data.
+* With EBS volumes you can tell AWS to keep the root volume if you terminate your instance. 
