@@ -60,3 +60,32 @@ Secure, durable, highly-scalable object storage. Easy to use, with simple web in
 * Can also secure content with Web Application Firewall
 * If you use a custom alternate domain name and SSL then you must upload your own SSL certain
 * When viewing your distribution you can restrict content based on geographic location. Whitelist or Blacklist particular countries. Also Invalidations where you can clear cached objects manually (cost!).
+
+### Bucket Security
+* By default all buckets are private
+* Bucket Access Controls with Bucket Policies (bucket wide), Access Control Lists (for individual files)
+* Can be configured to create access logs which log all requests made to the S3 bucket.
+* Types of Encryption: 
+ * In Transit (to and from bucket) 
+  * secured with SSL/TLS
+ * Data At Rest
+  * Server Side Encryption: 
+   * S3 Managed Keys - SSE-S3 (AES256)
+   * AWS Key Management Service SSE-KMS (Managed keys)
+   * Customer Provided Keys - SSE-C
+  * Client Side Encryption: You encrypt it and upload to S3
+
+### Storage Gateway
+Service connects an on-premise software appliance with cloud based storage so provide seamless and secure integration between on-premise IT environment and AWS storage infrastructure. Securely store data to the AWS cloud for scalable and cost effective storage.  
+* A Virtual Appliance you setup that replicates your information to AWS S3 or potentially Glacier
+* Three different types of options
+* Gateway Stored Volumes: Keep entire dataset on-site. Backups this data up asynchronously to S3. Inexpensive and Off-site backups. Recovery locally or to EC2
+* Gateway Cached Volumes: Only most frequently access data stored locally. Entire data set is stored in S3. Perhaps use to offset buying a massive SAN array for your office/data center. Without internet connectivity you lose access to all your data, however.
+* Gateway Virtual Tape Library can have limitless collection of virtual tapes. Each virtual tape backed by S3 or Glacier. Exposes an industry standard iSCSI interface which provides your backup application with on-line access to the virtual tapes. Supported by NetBackup, Backup Exec, Veeam, etc.
+
+### Import Export Service
+* Import Export Disk: Acceslerates moving large amounts of data into and out of the AWS cloud using portable devices for export. Transferred directly off your device using Amazon high speed internal network. Amazon sends the disks back to you. **Import to EBS, S3, Glacier. Export from S3.**
+* Import Export Snowball: Petabyte scale disk transfers that uses secure appliances to transfer large amounts of data. Tamper resistant enclosure, 256 bit encryption, Trusted Platform Module designed to ensure security and fill chain of custody of your data. Erased after the data transferred off it. **Import to S3, Export to S3**
+
+### S3 Transfer Acceleration
+Utilizes CloudFront Edge Networking to accelerate uploads to S3. Use distinct URL to the edge location.
