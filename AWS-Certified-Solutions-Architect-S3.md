@@ -70,9 +70,9 @@ Secure, durable, highly-scalable object storage. Easy to use, with simple web in
   * secured with SSL/TLS
  * Data At Rest
   * Server Side Encryption: 
-   * S3 Managed Keys - SSE-S3 (AES256)
-   * AWS Key Management Service SSE-KMS (Managed keys)
-   * Customer Provided Keys - SSE-C
+   * S3 Managed Keys - SSE-S3 (AES256): Each individual object has it's own key (seriously??)
+   * AWS Key Management Service SSE-KMS (Managed keys): Separate permissions for use of envelope key (which protects your encryption key), also allows audit trail of when your key was used and by whom
+   * Customer Provided Keys - SSE-C : Customer manages keys themselves  and amazon manages encryption when you write to disk or decryption on read.
   * Client Side Encryption: You encrypt it and upload to S3
 
 ### Storage Gateway
