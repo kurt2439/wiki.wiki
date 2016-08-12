@@ -51,7 +51,7 @@ Types:
 Setting up a EC2 Instance:
 * Turn on Terminate Prevention so you cannot terminate an instance without shutting this option off manually.
 * Delete on Termination tells AWS to delete the instance if terminated
-* You can only assign a IAM role at EC2 initialization!
+* You can only assign a IAM role at EC2 initialization! Can change specific role document that you have assigned
 * Root device volume not encrypted by default. Must be done by third party tool (linux encryption or something)
 * Adding additional disks DOES allow you to encrypt
 * Tag the instance for billing help
@@ -120,4 +120,20 @@ Under AMIs -> Select AMI and Choose Image Properties to set permissions on AMI.
 * Use `aws` on the command line (amazon AMI instances have by default)
 * You will have to create a user and use their credentials (secret key and ID) if you did not provision a IAM Role for the EC2 device to have access to the specific service. You would have also needed to give that specific user the correct IAM Role for the specific service access level. 
   * These credentials can be entered on the command line with `aws configure` and are stored in `~/.aws/credentials`
-* Better way is to use IAM Roles for the EC2 Instance!
+* Better way is to use IAM Roles for the EC2 Instance! But you MUST DO THIS AT INSTANCE CREATION.
+* It is more secure because you just have to kill the instance if it is compromised, don't have to reset all the access key and secret access key credentials.
+* Roles are Universal! You can use them in ANY Region. 
+
+## Bootstrap Scripts
+Use BASH to script your startup stuff!
+
+Use the Advanced section when you launch a new instance.
+
+    #!/bin/bash
+    yum update -y
+    yum install httpd -y
+    aws s3 cp s3://chasecomputerswebsitebucket/index.html /var/www/html/
+    service httpd start
+    chkconfig httpd on
+
+Remember to select an IAM Role with the correct permissions if you want to access another amazon service like S3!
