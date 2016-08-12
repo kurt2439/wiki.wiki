@@ -95,3 +95,9 @@ Under AMIs -> Select AMI and Choose Image Properties to set permissions on AMI.
 * Instance Store Volumes root device is created from a template in Amazon S3 (so sometimes slower).
 * Instance Store instanced cannot be stopped. If the underlying host fails, you lose your data.
 * With EBS volumes you can tell AWS to keep the root volume if you terminate your instance. 
+
+## Elastic Load Balancing
+* Define Health Check to determine if load balanced instance is in service or out of service
+* Healthy Threshold - how many times it must pass consecutively to be brought back online
+* Unhealthy threshold - how many times it must fail to be taken out
+* Never given static IP address. Always uses their own DNS name.
