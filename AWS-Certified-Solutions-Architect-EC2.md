@@ -155,3 +155,22 @@ Primarily for **very lower network latency, high network throughput**. Cassandra
 * AWS recommended homogenous instanced within placement groups
 * You can't merge placement groups
 * You can't move existing instance into a placement group. You could create AMI and then launch that AMI into a placement group.
+
+## Elastic File System - EFS
+File storage for EC2 instances. Easy to use and provides simple interface that allows you to create and configure file systems quickly and easily. Storage is elastic, growing and shrinking automatically as you add and remove files.
+
+* Allows you to mount EFS to two instances at the same time
+* Support NFSv4 protocol
+* Only pay for used storage (no pre-provisioning)
+* Can scale up to Petabytes
+* Supports thousands of concurrent NFS connections
+* Data stored across multiple Availability Zones within a region
+* Durability currently not specified? 
+* Block based storage
+* Read and Write consistency
+
+Make sure instances you want to use EFS are in the same Security Group (can be in multiple security groups) as the EFS Volume.
+
+Click on the EFS Volume and Click on "Mount Instructions". The Amazon AMI has all the NFS packages installed so you just need the mount command. 
+
+Use as a central repository to serve your code. 
