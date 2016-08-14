@@ -137,3 +137,21 @@ Use the Advanced section when you launch a new instance.
     chkconfig httpd on
 
 Remember to select an IAM Role with the correct permissions if you want to access another amazon service like S3!
+
+## Auto Scaling Group
+
+If more than the minimum number of instances are online, it will create new ones!
+
+When deleted, they will delete the associated isntanced!
+
+## EC2 Placement Groups
+Logical grouping of instances within single availability zones. Allows applications to participate in a low-latency, 10Gbps network. Recommended for applications that benefit from low network latency, high network throughput, or both
+
+Primarily for **very lower network latency, high network throughput**. Cassandra, grid computing usage applications?
+
+* Cannot span multiple availability zones. 
+* Name for placement group must be unique with your AWS account
+* Only certain instances can be launched in a placement group (Compute Optimized, GPU, Memory Optimized, Storage Optimized)
+* AWS recommended homogenous instanced within placement groups
+* You can't merge placement groups
+* You can't move existing instance into a placement group. You could create AMI and then launch that AMI into a placement group.
