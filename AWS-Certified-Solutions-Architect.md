@@ -5,3 +5,4 @@
 [[AWS Certified Solutions Architect DNS]]  
 [[AWS Certified Solutions Architect Databases]]  
 [[AWS Certified Solutions Architect VPC]]  
+[[AWS Certified Solutions Architect Application Services]]  
