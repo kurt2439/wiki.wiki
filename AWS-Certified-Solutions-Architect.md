@@ -3,3 +3,4 @@
 [[AWS Certified Solutions Architect S3]]  
 [[AWS Certified Solutions Architect EC2]]  
 [[AWS Certified Solutions Architect DNS]]  
+[[AWS Certified Solutions Architect Databases]]  
