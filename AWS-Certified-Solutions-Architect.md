@@ -2,3 +2,4 @@
 [[AWS Certified Solutions Architect IAM]]  
 [[AWS Certified Solutions Architect S3]]  
 [[AWS Certified Solutions Architect EC2]]  
+[[AWS Certified Solutions Architect DNS]]  
