@@ -4,3 +4,4 @@
 [[AWS Certified Solutions Architect EC2]]  
 [[AWS Certified Solutions Architect DNS]]  
 [[AWS Certified Solutions Architect Databases]]  
+[[AWS Certified Solutions Architect VPC]]  
