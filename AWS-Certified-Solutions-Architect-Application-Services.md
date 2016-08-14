@@ -29,3 +29,23 @@ SWF Actors
 * Workflow Starters -- app that can initiate a workflow.
 * Deciders - Control flow of activity tasks in a workflow execution
 * Activity Workers - carry out the tasks
+
+## Simple Notification Service
+web service that makes it easy to setup, operate and send notifications from the cloud. highly scalable flexible and cost-effective capability to publish messages from an application and immediately deliver them to subscribers or other applications. 
+
+Push notifications to apple, google, fire os, windows devices. Also SMS text or e-mail, to SQS queue or to any HTTP endpoint. Can trigger Lambda functions which could then manipulate the payload and pass it along or computer resources. 
+
+Group multiple recipients using topics. Topic is an access point for allowing recipients to dynamically subscribe for identical copies of the messages. Messages published are stored redundantly across multiple availability zones. 
+
+* Instantaneous push based delivery (no polling)
+* Simple APIs and easy integration into applications
+* Flexible message delivery over multiple protocols
+* Inexpensive pay as you go
+* Point and click interface
+
+SNS vs SQS
+* Both Messaging Services in AWS
+* SNS = PUSH (out to listeners)
+* SQS = PULL (polling)
+
+Pricing: $0.50 per 1 million SNS requests, blah blah
