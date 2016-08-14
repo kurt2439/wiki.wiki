@@ -76,6 +76,8 @@ Setting up a EC2 Instance:
 
 * Snapshots on root devices **require that you stop the instance before taking the snapshot**! Or Amazon will do it anyways!
 
+* This applies to RAID devices of course. You must stop I/O to device to get an application consistent snapshot.
+
 ## AMI - Amazon Machine Image
 Provides info required to launch a virtual server in the cloud. Specify which AMI to use when launching an instance. 
 * Template of the root volume for the instance ( OS, Apps, etc)
@@ -94,7 +96,7 @@ Under AMIs -> Select AMI and Choose Image Properties to set permissions on AMI.
 * You can only attach additional Instance store volumes at instance creation.
 * EBS Volumes Root device is initialized from Amazon EBS snapshot
 * Instance Store Volumes root device is created from a template in Amazon S3 (so sometimes slower).
-* Instance Store instanced cannot be stopped. If the underlying host fails, you lose your data.
+* Instance Store instanced cannot be stopped. If the underlying host fails, you lose your data. But you can reboot!!
 * With EBS volumes you can tell AWS to keep the root volume if you terminate your instance. 
 
 ## Elastic Load Balancing
