@@ -174,3 +174,15 @@ Make sure instances you want to use EFS are in the same Security Group (can be i
 Click on the EFS Volume and Click on "Mount Instructions". The Amazon AMI has all the NFS packages installed so you just need the mount command. 
 
 Use as a central repository to serve your code. 
+
+## Lambda
+Compute service that runs your code in response to events. Manages underlying compute resources for you.
+
+Automatically run code in response to modification of objects in S3 buckets, messages arriving in Kinesis streams or table updates in DynamoDB, AWS API call logs created by AWS CloudTrail, and other custom events. 
+
+Runs on highly availably infrastructure and performs all administration of resources including server and OS maintenance, capacity provisioning and scaling, code and security patch deployment, code monitoring and logging.
+
+* New abstraction layer above all levels of infrastructure
+* Supports Javasscript
+* 99.99% availability for service and functions it operates
+* First 1 million requests are free, $0.20 per 1 million requests after that. Also billed on duration rounded up to nearly 100 ms. Depend on amount of memory allocated to function. Charged $0.00001667 for every GB-second used.
