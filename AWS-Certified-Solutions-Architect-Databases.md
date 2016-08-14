@@ -90,3 +90,16 @@ service that makes it easy to deploy operate and scale an in-memory cache in the
 memcached: elasticache is protocol compliant so whatever you work with memcached works with elasticache
 
 redis: key value store that supports data structures such as sorted sets and lists. Elasticache supports master / slave replication and Multi-AZ which can be used to achieve Multi-AZ redundancy. 
+
+## Aurora
+MySQL compatible RDS engine that combines speed and availability of high-end commercial databases with simplicity and cost effectiveness of open source dbs. Provides up to 5x better performance than MySQL at a price point 1/10 that of commercial databases while delivering similar performance and availability.
+
+* Start with 10Gb db and scales in 10Gb increments up to 64Tb AUTOMATICALLY
+* Computer resources can scale up to 32vCPUs and 244Gb of memory. "Push button" but still requires downtime
+* Maintains 2 copies of DBs in each AZ with minimum of 3 AZ. 6 copies of your data. This is only for DATA not necessarily if you only have 1 Aurora instance and that AZ goes down. 
+* Can handle loss of up to 2 copies without affecting database write availability and up to 3 copies without affecting read availability. 
+* store is self-healing. data blocks an disks continuously scanned for errors and repaired. 
+
+Two types of replicas
+* Aurora Replicas (currently 15) - automatically fails over to replica. Define with different tier level so Amazon knows which replica to fail over to. 
+* MySQL Read Replicas (Currently up to 5) - does not automatically fail over to MySQL Read-Replica
