@@ -33,3 +33,10 @@ Tenancy defined whether you want to use shared hardware or dedicated (more expen
 * Create new EC2 instance. Choose Community AMIs and type in "nat". When choosing isntance size, be aware the limitations on network throughput for the instance type. Place in the public subnet (always need public IP or elastic IP / elastic load balancer as well, not just be in the public subnet). Put in the Security Group above so it can communicate with private subnet.
 * Go to NAT Instance and select and go to Actions -> Networking -> **Disable Source/Destination Check** so it can forward traffic for IPs that are not its own!
 * Add another router to default route table created with VPC with target being the NAT VM and destination being 0.0.0.0/0
+
+## Network Access Control List
+Sits between VPC and route tables to further define network access. Each subnet must be related to an ACL. Encompass all Security Groups under the subnets associated. Rules numbers are evaluated with lowest rule number first. Amazon suggests incrementing each rule by 100 so you can insert rules between them. 
+
+* New ACL have DENY ALL for inbound and outbound.
+* But default ACL supplied with new VPC are ALLOW ALL
+* Each subnet is mapped to ONE Network ACL. But each Network ACL can have multiple subnets mapped to it.
