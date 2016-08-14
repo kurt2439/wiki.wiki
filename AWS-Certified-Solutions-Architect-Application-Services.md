@@ -49,3 +49,6 @@ SNS vs SQS
 * SQS = PULL (polling)
 
 Pricing: $0.50 per 1 million SNS requests, blah blah
+
+## Elastic Transcoder
+Media converter in the cloud. Convert from original format into other formats for smartphones, tablets, pc's etc. Has presets for commonly used formats. Pay based on minutes transcoding and resolution at which you transcode
