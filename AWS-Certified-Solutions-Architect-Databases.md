@@ -83,3 +83,10 @@ All about adding up sums of columns, not individual record query. Columnar Data 
 * Encrypted in transit using SSL
 * Encrypted at rest using AES-256
 * Only available in 1 Availability Zone
+
+## Elasticache
+service that makes it easy to deploy operate and scale an in-memory cache in the cloud. improve latency and throughput for ready heavy workloads. Use for I/O heavy or compute heavy queries
+
+memcached: elasticache is protocol compliant so whatever you work with memcached works with elasticache
+
+redis: key value store that supports data structures such as sorted sets and lists. Elasticache supports master / slave replication and Multi-AZ which can be used to achieve Multi-AZ redundancy. 
