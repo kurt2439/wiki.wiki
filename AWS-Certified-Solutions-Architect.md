@@ -6,3 +6,4 @@
 [[AWS Certified Solutions Architect Databases]]  
 [[AWS Certified Solutions Architect VPC]]  
 [[AWS Certified Solutions Architect Application Services]]  
+[[AWS Certified Solutions Architect White Papers]]  
