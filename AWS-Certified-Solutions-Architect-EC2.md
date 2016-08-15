@@ -140,6 +140,27 @@ Use the Advanced section when you launch a new instance.
 
 Remember to select an IAM Role with the correct permissions if you want to access another amazon service like S3!
 
+## Instance Metadata
+Things like public IP, hostname, etc are stored within the metadata of the instance.
+
+    curl http://169.254.169.254/latest/meta-data/
+    curl http://169.254.169.254/latest/meta-data/public-ipv4
+
+You could for example take this information and write it to an S3 bucket and then have a lambda action triggered by the presence of that new file which updates Route53 or something. 
+
+## Launch Configurations and Auto Scaling Groups
+You must create a launch configuration first! Basically a configuration file to create a new AMI, use bootstrap scripts, etc.
+
+When creating the auto scaling group, make sure to add multiple availability zones so that it will spread the instances evenly throughout them, otherwise you are not getting the redundancy you probably want. 
+
+Make sure to add the name of the Elastic Load Balancer you want to add the hosts to!
+
+The hosts can be publicly accessible or not!
+
+Enable Receive Traffic from Elastic Load Balancer and choose type Elastic Load Balancer (not sure what the EC2 load balancer type is)
+
+You can also create alarms which tell the group when to scale up or down, as well as send notifications to an e-mail group when certain events happen. 
+
 ## Auto Scaling Group
 
 If more than the minimum number of instances are online, it will create new ones!
