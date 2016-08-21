@@ -1,8 +1,52 @@
 # Python
+### Strings
+```
+s = 'A String'
 
+# Strings are immutable, you cannot assign to a particular index of the string
 ### Lists
 ```
 p = ['y','a','b','b','a']
 p[0] -> 'y'
 p[2:4] -> ['b,'b']
+
+# Mutation can occur when a variable is 'mutable'.
+# Then we have to think about other variables that point
+# to the same location.
+# When we set one variable to the same object as another
+# that is called 'Aliasing'
+q = p
+p[0] = 'g'
+p -> ['g','a','b','b','a']
+s -> ['g','a','b','b','a']
+
+# Lists within lists
+p = [['Beatles',1940],['Offspring',1993],
+     ['Green Day',1993]]
+print p[1][1]
+
+# List Operations
+<list>.append(<element>)
+<list> + <list>
+[0,1] + [2,3] -> [0,1,2,3]
+# len() outputs the number of elements in the list
+# Only counts outer elements in a list (if it's a list within a list)
+len(<list>)
+
+# index returns the index in the list where the value first occurs
+# If it doesn't find value, it gives an error 
+<list>.index(<value>)
+
+# 'in' returns True or False if 'value' is in the 'list'
+# Or reversed output in 'not in' case...
+<value> in <list>
+<value> not in <list>
+
+#'pop' mutates the list by removing and returning its last element
+<list>.pop() -> element
 ```
+
+### Loops
+```
+for <name> in <string>:
+    print name
