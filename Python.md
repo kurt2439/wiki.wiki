@@ -4,6 +4,8 @@
 s = 'A String'
 
 # Strings are immutable, you cannot assign to a particular index of the string
+```
+
 ### Lists
 ```
 p = ['y','a','b','b','a']
@@ -50,3 +52,4 @@ len(<list>)
 ```
 for <name> in <string>:
     print name
+```
