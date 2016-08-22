@@ -28,9 +28,14 @@ p = [['Beatles',1940],['Offspring',1993],
 print p[1][1]
 
 # List Operations
+# List appending
 <list>.append(<element>)
+[0, 1, 3].append([4, 5]) -> [0, 1, 3, [4, 5]]
+
+# Adding lists together however has a different effect
 <list> + <list>
 [0,1] + [2,3] -> [0,1,2,3]
+
 # len() outputs the number of elements in the list
 # Only counts outer elements in a list (if it's a list within a list)
 len(<list>)
