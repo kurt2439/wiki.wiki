@@ -4,10 +4,17 @@
 s = 'A String'
 ```
 * Strings are immutable, you cannot assign to a particular index of the string
-* You can create multi-line string assignments with 3 single or double quotes to begin and end
+* You can create multi-line string assignments with 3 single or double quotes to begin and end. This also preserves whitespace
 ```
 string = """this is a
 muliple line string"""
+```
+* You could also break it up over multiple lines without inserting a new line character
+```
+string = "a string that \
+is over multiple lines \
+without including a new line \
+until now"
 ```
 
 ### Comments
