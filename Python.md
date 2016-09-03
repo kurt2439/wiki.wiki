@@ -6,6 +6,9 @@ s = 'A String'
 # Strings are immutable, you cannot assign to a particular index of the string
 ```
 
+### Comments
+Comments can be multi-line if you start and end them with either ''' or """
+
 ### Lists
 ```
 p = ['y','a','b','b','a']
