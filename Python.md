@@ -38,6 +38,18 @@ print( "The {1} chases the {0}".format( s1, s2 ) )  # The cat chases the dog
 print( "What the {swear} are you {action} about?".format( swear="heck", action="blabbing" ) ) # What the heck are you blabbing about
 ```
 
+### Functions
+Syntax
+```
+def sum( num1, num2 ):
+  """This is a docstring that allows a user to run
+     help(sum) to get info on a function"""
+  sum = num1 + num2
+  return sum
+
+sum = sum( 1, 2 )
+```
+
 ### Lists
 ```
 p = ['y','a','b','b','a']
