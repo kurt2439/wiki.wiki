@@ -16,9 +16,27 @@ is over multiple lines \
 without including a new line \
 until now"
 ```
+* Some other string methods
+```
+string[0:3] # Begin with index 0, end with index 2
+string.lower() # All lower case
+string.find("string") # Returns the starting position of "string" or -1 if not found
+string.replace("target_text", "replacement_text") # Replace the target_text with replacement text in the string
+```
 
 ### Comments
 Comments can be multi-line if you start and end them with either ''' or """
+
+### Printing
+* Comma's between arguments will include an automatic space, a '+' would concatenate them together
+* Variable interpolation can be made easier with format
+```
+s1 = "dog"
+s2 = "cat"
+print( "The {} chases the {}".format( s1, s2 ) ) # The dog chases the cat
+print( "The {1} chases the {0}".format( s1, s2 ) )  # The cat chases the dog
+print( "What the {swear} are you {action} about?".format( swear="heck", action="blabbing" ) ) # What the heck are you blabbing about
+```
 
 ### Lists
 ```
