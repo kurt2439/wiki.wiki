@@ -3,8 +3,8 @@
 ```
 s = 'A String'
 ```
-  -Strings are immutable, you cannot assign to a particular index of the string
-  -You can create multi-line string assignments with 3 single or double quotes to begin and end
+  Strings are immutable, you cannot assign to a particular index of the string
+  You can create multi-line string assignments with 3 single or double quotes to begin and end
 ```
 string = """this is a
 muliple line string"""
