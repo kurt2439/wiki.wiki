@@ -101,4 +101,20 @@ len(<list>)
 ```
 for <name> in <string>:
     print name
+
+# Range will start at 0 and end at 2
+for n in range(0,3)
+    print n
+
+for n in ["a", "b", "c"]:
+    ...
+
+# continue / break
+for i in range(0,3)
+  if i == 3:
+    break # Exit the most immediate loop
+    # continue here would end this evaluation of i but continue to the next value
+else # Always runs UNLESS loop was exited by a 'break'
+  print("3 was not seen")
 ```
+* You can also use "else" at the end of a while loop in the same way. 
