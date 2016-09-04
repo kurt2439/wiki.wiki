@@ -110,7 +110,16 @@ len(<list>)
 #'pop' mutates the list by removing and returning its last element
 <list>.pop() -> element
 ```
-
+### Tuples
+Tuples are just list lists accept they are immutable so you cannot use methods like 'append' 'sort, or 'remove'. Otherwise you can use them more or less as you expect.
+```
+tuple_list = ("string1", "string2", "string3")
+tuple_list2 = "string", "another_string" # By default python will create a tuple if you don't supply any enclosing bracket types. This is called 'tuple packing'
+```
+* You can 'unpack tuples' on the fly using multiple variables. Python knows what to do
+```
+var1, var2, var3 = my_three_argument_tuple
+```
 ### Loops
 ```
 for <name> in <string>:
