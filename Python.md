@@ -120,6 +120,33 @@ tuple_list2 = "string", "another_string" # By default python will create a tuple
 ```
 var1, var2, var3 = my_three_argument_tuple
 ```
+### Dictionaries (Hashes)
+* Keys must be immutable. For instance you can have a string or an int as a key but NOT a list since you can modify a list. 
+```
+dictionary = { "Key":"Value", "Key1":"Value2 }
+print( dictionary["Key1"] )
+```
+* No duplicates keys allowed. This would overwrite the previous value for the key.
+```
+# Methods
+for key in dictionary:
+  ...
+
+del(dictionary["Key1"])
+
+# Be careful trying to access keys that don't exist, that would be an ERROR
+if "Key1" in dictionary:
+  ...
+
+# Sort the keys (temporarily, not the actual hash structure)
+for key in sorted(dictionary):
+  ...
+
+# Dictionary of dictionaries
+phonebook = { "Jill":{ "cell": "1111111", "home":"1112241424" }, "Tommy":{"work":"31535235"} }
+print( phonebook["Jill"]["cell"] )
+```
+
 ### Loops
 ```
 for <name> in <string>:
