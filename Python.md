@@ -118,3 +118,14 @@ else # Always runs UNLESS loop was exited by a 'break'
   print("3 was not seen")
 ```
 * You can also use "else" at the end of a while loop in the same way. 
+
+### Exception Handling
+* You need to catch the name of the Python Exception
+try:
+  # Some code to try
+except ValueError:
+  print("Was not an integer")
+except ZeroDivisionError:
+  print("You cannot enter 0.")
+except: 
+  # Catch everything else, BAD IDEA since you might cover up errors you actually want to know about
