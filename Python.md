@@ -22,6 +22,8 @@ string[0:3] # Begin with index 0, end with index 2
 string.lower() # All lower case
 string.find("string") # Returns the starting position of "string" or -1 if not found
 string.replace("target_text", "replacement_text") # Replace the target_text with replacement text in the string
+
+string.split("<split chars>") # Returns a list
 ```
 
 ### Comments
@@ -77,7 +79,8 @@ print p[1][1]
 [0, 1, 3].append([4, 5]) -> [0, 1, 3, [4, 5]]
 
 # Add multiple values to a list
-<list>.extent(<element1>, <element2>, etc)
+<list>.extent([<element1>, <element2>, etc])
+[0, 1, 3].extend([4, 5]) -> [0, 1, 3, 4, 5]
 
 # Remove a specific value from a list
 <list>.remove(<element_name>)
