@@ -76,9 +76,20 @@ print p[1][1]
 <list>.append(<element>)
 [0, 1, 3].append([4, 5]) -> [0, 1, 3, [4, 5]]
 
+# Add multiple values to a list
+<list>.extent(<element1>, <element2>, etc)
+
+# Remove a specific value from a list
+<list>.remove(<element_name>)
+
 # Adding lists together however has a different effect
 <list> + <list>
 [0,1] + [2,3] -> [0,1,2,3]
+
+# Instead iterate over the list like this to copy
+<list2> = <list1>[:]
+# OR
+<list2>.extend(<list1>)
 
 # len() outputs the number of elements in the list
 # Only counts outer elements in a list (if it's a list within a list)
