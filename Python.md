@@ -169,6 +169,43 @@ else # Always runs UNLESS loop was exited by a 'break'
 ```
 * You can also use "else" at the end of a while loop in the same way. 
 
+### Working with Files
+* Writing to a file
+```
+# Use "a" for append mode or "r" for read-only
+output_file = open( "output.txt", "w" )
+output_file.writelines( "a line of text." )
+additional_lines = [ "Here are some other lines.", "\nThey need a new line ",
+                   "if we want them on different lines" ]
+# writelines can take an array of lines: 
+output_file.writelines( additional_lines )
+output_file.close()
+```
+* Reading from a file
+```
+input_file = open( "intput.txt", "r" )
+for line in output_file.readlines():
+  # Notice how we add a comma here. This prevents print() from adding a 
+  # newline. 
+  print( line ),
+  # print( line, end="" )
+  # OR add a tab
+  # print( line, end="\t" )
+
+# Magic Shortcut
+with open( "input_file", "r") as my_input, open( "output_file", "a") as my_output:
+  for line in my_input.readlines():
+    # Easier done with the shutil package for OS specific stuff but hey...
+    my_output.write( line ) 
+
+# Read one line at a time
+line = intput_file.readline()
+while line != "":
+  print( line )
+
+intput_file.close()
+```
+
 ### Exception Handling
 * You need to catch the name of the Python Exception
 try:
