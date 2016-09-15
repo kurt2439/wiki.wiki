@@ -288,3 +288,60 @@ data = [ [ “key1”, “value1” ],
 csv.out.writerow( [ “key0”, “value0” ] )
 csv.out.writerows( data )
 ```
+
+### SQLite
+* For other databases check out these libraries: psycopg (postgresql) or mysqldb (MySQL)
+```
+import sqlite3
+
+# Create a new database and connect
+connection = sqlite3.connect( "test_database.db" )
+c = connection.cursor()
+
+# Or create in the python handled way so you don't have to close and be forced to commit queries
+from sqlite3.conenct( "test_databse.db" ) as connection:
+   # No longer forced to use commit() except for immediate writes
+   # No longer need to connection.close()
+
+# Create a table
+c.execute( "CREATE TABLE People( FirstName TEXT, LastName TEXT, Age INT )" )
+# If we want the change executed immediately or at all if not using from...as 
+connection.commit() 
+
+# Be careful with quotes in SQL queries, they should be single quotes or some versions of SQL might fail
+c.execute( "INSERT INTO People( 'Ron', 'Obvious', 42 )" )
+# Should really be done with parameterized values like:
+new_user = ( 'Ron', 'Obvious', 42 )
+c.execute( "INSERT INTO People( ?, ?, ? )", new_user ) 
+
+# Execute a block of SQL commands using executescript() and multi-line arguments
+# Again, should be parameterized for INSERT, see above
+c.executescript("""
+                CREATE TABLE test_table1( Person TEXT, Alive BOOL )
+                INSERT INTO test_table1( 'Jesus', False )
+""")
+
+# Always insert data using parameterized options to avoid hard to catch errors or injections
+multi_users = (
+            ('Ron', 'Stanly', 70 ),
+            ('Mike', 'Foreman', 30 )
+              )
+c.executemany( "INSERT INTO People( ?, ?, ? )", multi_users )
+
+# Return results with fetchall() or fetchone()
+c.execute( "SELECT FirstName, LastName FROM People WHERE Age > 30" )
+for row in c.fetchall():
+    print( row )
+    # Prints returned tuples, e.g., ( 'Ron', 'Stanly' )
+
+while True:
+    row = c.fetchone()
+    if row is None:    # Remember None is how Python indicates existing but empty objects
+        break
+    print( row )
+
+# Drop the table using 'IF EXISTS'
+c.execute( "DROP TABLE IF EXISTS People" )
+
+# Create a one time use database in memory
+connection = sqlite3.connect(':memory:')
