@@ -265,3 +265,26 @@ for current_folder, subfolders, files in os.walk( path ):
 os.path.getsize( file )
 os.remove( file )
 ````
+
+### Working with CSV
+```
+import csv
+
+# Open the file handle first, then open as csv
+for open( “my_file.csv”, “r” ) as infile, open( “outfile.csv”, “a” ) as outfile:
+  csv_in = csv.reader( in_file )
+  # Skip the CSV Headers row
+  next( csv_in )
+
+  # Go through the rows
+  for row in csv_in:
+    # Print the 3rd column
+    print( row[2] )
+
+# Writing to a CSV file
+csv_out = csv.writer( outfield )
+data = [ [ “key1”, “value1” ],
+             [ “key2”, “value2” ] ] 
+csv.out.writerow( [ “key0”, “value0” ] )
+csv.out.writerows( data )
+```
