@@ -4,6 +4,11 @@
 s = 'A String'
 ```
 * Strings are immutable, you cannot assign to a particular index of the string
+* Raw strings do not interpret escaped characters. It just takes the text as is
+```
+# Don’t interpret the backslash escaped character
+raw_string = r”C:\this_file.txt”
+```
 * You can create multi-line string assignments with 3 single or double quotes to begin and end. This also preserves whitespace
 ```
 string = """this is a
@@ -15,6 +20,12 @@ string = "a string that \
 is over multiple lines \
 without including a new line \
 until now"
+```
+* To check a string is empty, compare it to ""
+  * All other data types can be checked by asking "if Objectname is None"
+```
+if str == "":
+   do something
 ```
 * Some other string methods
 ```
@@ -216,3 +227,41 @@ except ZeroDivisionError:
   print("You cannot enter 0.")
 except: 
   # Catch everything else, BAD IDEA since you might cover up errors you actually want to know about
+
+### OS Modules
+* Investigate pathlib for object oriented paths
+
+````
+import os
+import glob
+
+path = /home/jchase/
+
+list_of_files = os.listdir( path )
+
+for file in list_of_files:
+  if file.endswith( “.jpg” ):
+    print( “found a jpg” )
+
+# Use shell globbing 
+# For more python globbing patterns see the help
+glob_match = path + “*.jpg”
+for match in glob.glob( glob_match ):
+  print( “Another way to match a file” )
+
+# Get all files in a path
+for current_folder, subfolders, files in os.walk( path ):
+  for file in files:
+    # Safely put together paths
+    full_path = os.path.join( current_folder, file )
+    if os.path.isdir( full_path ):
+      print( “Found a folder” )
+    if os.path.exists( full_path ):
+      # Rename files
+      os.rename( full_path, full_path + “.bak” )
+```
+* Additional os functions
+````
+os.path.getsize( file )
+os.remove( file )
+````
