@@ -219,6 +219,7 @@ intput_file.close()
 
 ### Exception Handling
 * You need to catch the name of the Python Exception
+```
 try:
   # Some code to try
 except ValueError:
@@ -227,7 +228,7 @@ except ZeroDivisionError:
   print("You cannot enter 0.")
 except: 
   # Catch everything else, BAD IDEA since you might cover up errors you actually want to know about
-
+```
 ### OS Modules
 * Investigate pathlib for object oriented paths
 
