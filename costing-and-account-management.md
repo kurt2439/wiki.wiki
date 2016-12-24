@@ -110,7 +110,7 @@
 ## Exam Tips
 * Largest discount on up front payments
 * Contract length always 1 to 3 years (longer the more you save)
-* Reserved instances for EC2 can be modified if same family and normailization factors are equal and not RHEL or Suse.
+* Reserved instances for EC2 can be modified if same family and normalization factors are equal and not RHEL or SuSe.
   * Better to purchase instance with more capacity than you need.
 * Can switch EC2 RI's between AZ's but not between regions
 * You can sell RC2 RI's on a market for AWS
