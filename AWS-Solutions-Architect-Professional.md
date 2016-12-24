@@ -1,3 +1,3 @@
-*[high-availability-and-business-continuity]
+*[[high-availability-and-business-continuity]]
 
-*[costing-and-account-management]
+*[[costing-and-account-management]]
