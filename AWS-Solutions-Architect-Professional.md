@@ -1,2 +1,2 @@
-*(disaster recovery and business continuity)
-*(costing and account management)
+*[high-availability-and-business-continuity]
+*[costing-and-account-management]
