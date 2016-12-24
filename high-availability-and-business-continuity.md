@@ -100,3 +100,53 @@
   * RDS allows snapshotting data from one region to another. Can have read replica running in another region
   * Redshift allows you to snapshot your data warehouse to be durably stored in SQ within same region or copied to another region. 
 
+# Disaster Recovery and Businesses Continuity for Databases
+* Current Solutions from providers
+  * MS SQL: Always ON availability groups, SQL Mirroring
+  * MySQL: Asynchronous replication
+  * Oracle: Oracle Data Guard, Oracle RAC
+* RDS Multi-AZ Failover
+  * This is NOT a scaling solution!! Read replicas are used to scale
+  * Automatic failover in case of
+    * Loss of avail in primary AZ
+    * Loss of connectivity to primary DB
+    * Storage or host failure to primary DB
+    * Software patching
+    * Rebooting of primary DB
+  * MySQL Oracle and Postgres use synchronous *physical* replication to keep data on standby up to date with the primary
+  * SQL Server uses synchronous logical replication (in the application) using SQL Server-native mirroring
+  * Multi-AZ ALWAYS uses synchronous replication.
+    * Committing to database commits to primary and secondary  
+    * Asynchronous is used for read replicas@ 
+  * Backup and restores in multi-az is always done on the secondary to avoid I/O hit
+  * You can *force* a failover from on AZ to another by rebooting your instance via the AWS console or an API call
+## Read replicas
+* Use built in replicate functionality (asynchronous) to elastically scale beyond the capacity constraints of a single db instance or read-heavy database workloads.
+* Read only...
+* Easily created with a few clicks in console or using API
+* Always uses applications built in replication engine
+* Uses:
+  * Scaling beyond single db instance for read-heavy workloads
+  * Serve read traffic while source db instance is unavailable
+  * Run businesses reporting query against a read replica
+* Supported on
+  * Mysql 5.6: can use MyISAM and Innodb but only InnoDB supported by AWS
+  * Postgres 9.3.5 and newer
+
+* Creating read-replica
+  * AWS will take snapshot of your database
+    * If Multi-AZ not enabled then can take I/O hit of up to a minute 
+    * If Multi-AZ IS enabled then the snapshot happens on the secondary and no I/O hit
+  * Connect using new end point DNS address
+  * Can be promoted to its own stand-alone database! 
+    * Will break the replication link between primary and secondary however
+
+## Exam Tips
+  * Up to 5 read replicas for MySQL and Postgres
+  * Can have MySQL read replicas in different regions! but only mysql
+  * Asynchronous for read replicas, synchronous for multi-az!
+  * Can be built off multi-az databases
+    * read replicas themselves cannot be multi-az
+  * Can have read-replicas of read-replicas with mysql but increases latency
+  * DB snapshots and automated backups cannot be taken of read replicas
+ * If application does not require transaction support, ACID compliance (atomicity, consistency, isolation, durability), joins or SQL then consider using dynamodb instead of RDS!!
