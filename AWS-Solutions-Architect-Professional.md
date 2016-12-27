@@ -5,3 +5,5 @@
 *[[deployment-management]]
 
 *[[networking]]
+
+*[[data-storage]]
