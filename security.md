@@ -58,3 +58,82 @@
 * By default CloudWatch logs will store your log data indefinitely
   * Alarm history in CloudWatch is only 14 days
 
+# CloudHSM (Hardware Security Modules)
+* Physical device that safeguards and managed digital keys for strong authentication and provides crypto-processing. Traditionally comes in the form of a plugin card or external device that attached directory to a computer or network server.
+
+* Before this, customers had to store these on-premise which caused a lot of latency. 
+* AWS CloudHSM allows you to protect your encryption keys within HSM designs and validated to government standards for secure key management. 
+  * Generate store and manage the keys for data encryption and only accessible by you
+
+* Billing
+  * Up front cost for each CloudHSM instance you launch 
+  * Hourly fee for each hour thereafter until you terminate the instance. 
+
+## Exam Tips
+* Single tenancy (1 physical device for you only)
+* Must be used within a VPC
+* You can use VPC peering to connect to a CloudHSM
+* You can use EBS volume encryption, S3 object encryption, and key management with Cloud HSM but requires custom application scripting
+* If you need fault tolerance you need to build a cluster so you will need 2. If you only have 1 and it fails you will lose your keys
+* Can integrate with RDS (Oracle and SQL) as well as Redshift
+* Monitor via Syslog
+
+# DDoS Mitigation
+* An attack that attempts to make your website or app unavailable to end users.
+  * Can be achieved by packet floods using combination of reflection and amplification techniques or use large botnets
+
+* Amplification/Reflection attacks can include things such as NTP, SSDP, DNS, Chargen, SNMP attacks etc and is where an attack may send a third party server (such as NTP server) a request using a spoofed IP address. 
+  * That server will then respond to that request with a greater payload than initial request to the spoofed IP address. 
+  * By coordinating this and using multiple NTP servers one can overwhelm the target
+
+* Layer7 application attacks can use a flood of GET requests or a very slow request that leaves a lot of sockets open
+
+* How to mitigate?
+  * minimize surface area
+  * be ready to scale to absorb attack
+  * Safeguard exposed resources
+  * Learn normal behavior
+  * Create plan for attack
+
+* minimize the attack surface area
+  * Use a bastion jump host that only allows access from white listed IPs
+  * Move everything else into private subnets
+
+* be ready to scale to absorb the attack
+  * don't let the overload from DDoS break your service
+  * You can scale both horizontally and vertically (out and up)
+  * attack spread over larger area which will take up more of attackers resources
+  * buys you time
+  * added benefit of additional levels of redundancy
+
+* safeguard exposed resources
+  * CloudFront
+    * Geo restriction / blocking : restrict access to users in specific countries (whitelist or blacklists)
+    * Origin access identity : restrict access to your S3 bucket so that people can only access S3 using CloudFront URLs
+  * Route53
+    * Alias Record Sets : use these to immediately redirect your traffic to an Amazon CloudFront distribution or different ELB with higher capacity EC2 instances running WAFs or your own security tools. No DNS change and no need to worry about propagation. 
+    * Private DNS : allows you to manage internal DNS names for your application resources (web servers, application servers, database) without exposing this information to the public internet
+  * WAFs : application layer attacks usually involve a lower volume of traffic compared to infrastructure attacks
+    * AWS WAF service
+    * AWS Marketplace - buy other WAFs
+
+* learn normal behavior
+  * Know the different types of traffic and what normal levels look like. Understand expected and unexpected resource spikes
+  * Allows you to spot abnormalities fast
+  * Create alarms to alert you of abnormal behavior
+  * Help you collect forensic data to understand the attack.
+
+* Create a plan for attack : having a plan in place before attack means that
+  * You validated the design of your architecture
+  * You understand the costs for your increased resiliency and already know what techniques to employ when you come under attack
+  * You know who to contact when an attack happens
+
+## Exam Tips
+* Read the white paper (DDoS White Paper)
+* Technologies you can use to mitigate an attack
+  * CloudFrount
+  * Route53
+  * ELB's
+  * WAFs
+  * Autoscaling
+  * CloudWatch (learn normal behavior and get alerts on abnormal behavior)
