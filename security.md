@@ -1,3 +1,6 @@
+# Security
+* Worth the most points as an individual domain
+
 # AWS Directory Service
 * Need to rewatch
 
