@@ -137,3 +137,16 @@
   * WAFs
   * Autoscaling
   * CloudWatch (learn normal behavior and get alerts on abnormal behavior)
+
+# IDS and IPS
+* IDS Intrusion Detection System - inspects inbound and outbound network activity and identifies suspicious patterns that may indicate a network or system attack 
+  * Monitoring only
+* IPS Intrusion Prevention System is a network security/thread prevention technology that examines network traffic flows to detect and prevent vulnerability exploits. 
+
+* Installed with IDS/IPS virtual appliance in a public subnet (perhaps) connected to a SOC (security operations center) or perhaps store in S3 log bucket
+  * EC2 fleet has agents installed on each EC2 instance
+  * Is there some native AWS technology for this yet?
+
+## Exam Tips
+* IDS is intrusion detection. IPS is intrusion prevention.
+* Generally you have an appliance in a public subnet and agents installed on EC2 instance. Appliance sends logs to a SOC (Security operation center) or stored in S3
