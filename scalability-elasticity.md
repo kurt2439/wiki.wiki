@@ -80,3 +80,40 @@
   * automatic failover 
   * publish and subscribe - client being informed of events on the servers
   * backup and restore possibilties
+
+# Kinesis
+* Kinesis streams enable you to build custom apps that process or analyze streaming data for specialized needs
+  *  Continuously add various types of data such as clickstreams, applications logs, and social media to a kinesis stream from hundreds of thousands of sources
+  * Data available for your kinesis apps to read and process from the stream within seconds 
+  * data only persists for 24 hours (can be up'ed to 7 days)
+
+* Producers dump data into stream shards by:
+  * Amazon Kinesis Streams API: PutRecord (single data record), PutRecords (multiple data records)
+  * Amazon Kinesis Producer Library (KPL): Available on github. customers do not need to develop same logic every time they create an app for data ingestion
+  * Amazon Kinesis Agent: Prebuilt java application you can install on your linux devices
+
+* Shard: unit of measurement of data when referring to kinesis
+  * 1 shard provides a capacity of 1MB/s data input and 2MB/s data output
+  * 1 shard can support up to 1000 PUT/s
+  * Specify number of shards when you create a stream
+  * Dynamically add/remove shards from stream as data throughput changes via 'resharding'
+
+* Partition Key
+  * Many different shards -- group data by shard using a partition key. Partition key tells you which shard the data belongs to.
+  * Partition key specified by application putting data into a stream
+
+* Sequence Number
+  * Each data record has a unique sequence number -- unique key
+  * Sequence number is assigned by Streams after you write to the stream with client.putRecords or client.putRecord
+  * You can't use sequence numbers to logically separate data in terms of which shard they come from (only using partition keys). 
+
+* BLOBs
+  * data your producer adds to the stream. Maximum size is 1MB
+
+## Exam Tips
+* Scenarios where you are streaming large amounts of data that needs to be processed quickly
+* Data producers / shards / records (sequence number, partition key, data blob) / data consumers (kinesis streams applications -- ec2 instance querying the stream and running some analysis/intelligence and then storing somewhere persistent)
+* Data stored for 24 hours by default, can be increased to 7 days
+* use S3, Redshift etc to store processed data for longer term
+
+# SNS Mobile Push
