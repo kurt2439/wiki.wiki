@@ -11,3 +11,5 @@
 *[[security]]
 
 *[[scalability-elasticity]]
+
+*[[cloud-migration-hybrid]]
