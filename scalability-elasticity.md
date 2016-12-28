@@ -117,3 +117,15 @@
 * use S3, Redshift etc to store processed data for longer term
 
 # SNS Mobile Push
+* Subset of Simple Notification Services
+* Publisher -> SNS Topic -> Subscribers (SQS, HTTPS, Email, SMS, Apps)
+
+* You can send push notifications to your customer applications on both mobile and desktop applications!
+* Supports ADM (Amazon Device Messaging), Apple Push Notification Service (APNS) for iOS and OSX, Baidu Cloud Push (Baidu), Google Cloud Messaging for Android (GCM), Microsoft Push Notification Service for Windows Phone (MPNS), Windows Push Notification Services (WPN)
+
+* Setup
+  * Request creds from mobile platforms
+  * Request token from mobile platforms
+  * create platform application object
+  * create platform endpoint object
+  * publish message to mobile endpoint
