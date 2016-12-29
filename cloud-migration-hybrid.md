@@ -61,3 +61,24 @@
   * Activity
   * Precondition
   * Schedule
+
+# Migrations and Networking
+* CIDR Reservations
+  * Allowed block size is between /16 and /28
+  * If you create more than one subnet in a VPC the CIDR blocks cannot overlap...
+  * The first 4 IP addresses and the lsat IP address in each subnet CIDR block are not available for you to use and cannot be assigned to an instance!
+  * 10.0.0.0: network adress
+  * 10.0.0.1: reserved by AWS for the VPC router
+  * 10.0.0.2: reserved by AWS for mapping to the amazon-provided DNS
+  * 10.0.0.3: reserved by AWS for future use
+  * 10.0.0.255: network broadcast address. Do not support broadcast in a VPC so the address is reserved (no broadcast??)
+
+* VPN to Direct Connect Migrations
+  * Add Direct Connect alongside Site to Site VPN
+  * Add Direct Connect and VPN to the same BGP community
+  * Then configure BGP so that your VPN connection has a higher cost than the direct connect connection
+
+## Exam Tips
+* CIDR blocks between /16 and /28
+* AWS reserves 5 ip addresses per CIDR block
+* You can migrate VPN to Direct Connect by using BGP when VPN has higher BGP cost than the direct connect connection. 
