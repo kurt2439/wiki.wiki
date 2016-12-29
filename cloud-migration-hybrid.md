@@ -22,4 +22,42 @@
   * Best way to guarantee that your OS has flushed data is to shut down the machine, then snapshot, and bring back online. 
   * Go into S3 and turn that snapshot data into an EBS volume and mount to an EC2 instance
 
+# Data Pipeline
+* pre-lambda service -- lambda replaces this in today's world?
+* web service that help you process and move data between different AWS compute and storage services as well as on-premise data sources at specified intervals
 
+* Pipeline : name of the container that contains the data nodes, activities, pre-conditions and schedules required in order to move your data from one location to another.
+  * Can run on EC2 instance or an EMR instance
+  * Will provision and terminate these instance resource for you automatically
+
+* Can be used on premise
+  * Supplies a task runner package that can be installed on premise. Continiously polls the AWS Data Pipeline service for work to perform. When it's time to run a particular activity on your on-premise resources, for example, executing a db stored procedure or a datbase dump, AWS data pipeline will issue the appropriate command to the task runner. 
+
+* Datanode: the end destination for your data. can reference a specific amazon S3 path. AWS data pipeline supports an expression language that makes it easy to reference data which is generated on a regular basis. Could specify the log file name format.
+
+* Activity: an action that AWS data pipeline initiates on your behalf as part of a pipeline (EMR or Hive jobs, copies, SQL queries or CLI scripts)
+  * You can specify your own custom activities also using "ShellCommandActivity"
+
+* Precondition: readiness check that can be optionally associated with a data source or activity. 
+  * If a datasource has a pre-condition then that check must complete successfully before any activities consuming the data source are launched. 
+  * If an activity has a precondition then the precondition check must complete successfully before the activity is run. This can be useful if you are running an activity that is expensive to compute and should not run until specific criteria are met. 
+  * Example Preconditions:
+  * DynamoDBDataExists - does data exist?
+  * DynamoDBTableExists - does table exist?
+  * S3KeyExists - does S3 path exists?
+  * S3PrefixExists - does a file exist within that S3 path?
+  * ShellCommandPrecondition - custom preconditions
+
+* Schedule: define when your pipeline activities run and the frequency with which the service expects your data to be available
+
+## Exam Tips
+* AWS Data Pipeline Web service that helps you move data between different AWS compute and storage services
+* Can be integrated on premise
+* Can be scheduled
+* Will provision and terminate resources as and when required.
+* Has been replaced largely by lambda
+* Pipeline consists of:
+  * Datanode
+  * Activity
+  * Precondition
+  * Schedule
