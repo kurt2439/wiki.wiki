@@ -1,7 +1,7 @@
 # Amazon Elasticsearh Service (ES)
 * Based on: https://d0.awsstatic.com/whitepapers/whitepaper-use-amazon-elasticsearch-to-log-and-monitor-almost-everything.pdf
 
-!(https://s3.amazonaws.com/kurt2439publicimages/amazon-es-supported-flows.png)
+![Amazon S3 Flows](https://s3.amazonaws.com/kurt2439publicimages/amazon-es-supported-flows.png)
 
 * With managed ES service, AWS reduces the effort required to setup and configure a search domain by creating and managing a multi-node elasticsearch cluster in an automated fashion, replacing failed nodes as needed.
   * Domain: Searchable interface for Amazon ES
