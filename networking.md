@@ -33,6 +33,8 @@
 * NOT Redundant -- use BGP to fail over automatically from Direct Connect to Site to Site VPN OR a second Direct Connect
   * Reminder: Site to Site VPN uses Customer Gateway (customer side) to Virtual Private Gateway (AWS side) when setting up VPN connection
 
+![Virtual Interfaces](https://s3.amazonaws.com/kurt2439publicimages/virtual-interfaces.png)
+
 ## Key Points
 * If accessing public services using HTTPS endpoints (dynamodb, s3) use public vifs
 * If private IPs then use private vifs
