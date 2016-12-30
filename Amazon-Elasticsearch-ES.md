@@ -1,4 +1,4 @@
-# Amazon Elasticsearh Service (ES)
+# Amazon Elasticsearch Service (ES)
 * Based on: https://d0.awsstatic.com/whitepapers/whitepaper-use-amazon-elasticsearch-to-log-and-monitor-almost-everything.pdf
 
 ![Amazon S3 Flows](https://s3.amazonaws.com/kurt2439publicimages/amazon-es-supported-flows.png)
