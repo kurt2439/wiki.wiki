@@ -1,15 +1,20 @@
-*[[high-availability-and-business-continuity]]
+# Core Topics
+[[high-availability-and-business-continuity]]
 
-*[[costing-and-account-management]]
+[[costing-and-account-management]]
 
-*[[deployment-management]]
+[[deployment-management]]
 
-*[[networking]]
+[[networking]]
 
-*[[data-storage]]
+[[data-storage]]
 
-*[[security]]
+[[security]]
 
-*[[scalability-elasticity]]
+[[scalability-elasticity]]
 
-*[[cloud-migration-hybrid]]
+[[cloud-migration-hybrid]]
+
+# Additional Topics
+
+[[Amazon Elasticsearch ES]]
