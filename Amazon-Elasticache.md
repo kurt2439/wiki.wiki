@@ -220,3 +220,44 @@
 * Unlike memcached, redis clients do not often support Consistent Hashing because the nature of the data structures must reside in a single memory image in order to perform properly!
   * So no horizontal sharding with advanced data structures across multiple nodes
   * "Redis Cluster" released in version 3.0 to deal with this but new and only with certain data types, certain subset of redis functionality and important caveats about data loss. 
+
+# Monitoring
+## Cache Efficient
+* CloudWatch metrics from ElastiCache
+  * Most important CPU usage: node is overtaxed either by too many concurrent requests or by performing dataset operations in the case of Redis
+    * Redis is single-threaded so multiple the CPU usage x number of cores (example, a 4 core system with 25% usage means redis is maxing out 1 core completely). Larger instance needed!
+  * Evictions: large number of evictions means your cache is running out of space
+  * CacheMisses: can be large with lazy population. Large cache miss + large eviction count = cache thrashing due to lack of memory
+  * BytesUsedForCacheItems: actual amount of cache memory that memcached/redis is using. Both allocate as much system memory as possible so OS memory metrics don't give you the full story 
+  * SwapUsage: should never swap
+* In well-tuned scenario cache bytes used will almost equal max memory parameter; cache hits increase faster than misses; low number of evictions
+* Strict "Russian Doll Caching" never cause cache items to expire, only memcached/redis eviction so then following cache misses/bytes used
+
+## Hot Spots
+* certain keys might be much more popular than others (popular user) and this can create un-even load on your nodes
+  * To confirm, send metrics from your app on cache get/puts to look for popular keys -- but only if you have a problem since this will slow down your app
+  * If the hot keys are more or less evenly distributed then that's good...
+  * In extreme cases 1 key can cause significant load problems so it's good to have good metrics about your cache especially the most popular cache keys
+  * Only affects applications at very high scale usually. 
+
+## Memcached memory optimization
+* Uses a slab allocator which means it allocates memory in fixed chunks and manages chunks internally
+  * Can be more efficiently and predictable in memory access patterns than if it used the system malloc() 
+  * But ridgidly allocated once  and cannot be changed later so might run out of memcached chunks and still have plenty of system memory available
+  * Be aware of "chunk_size" and "chunk_size_growth_factor"
+
+## Redis memory optimization
+* redis has a good write up on this: http://redis.io/topics/memory-optimization
+
+## Redis Backup and Restore
+* When redis backup and restore is enabled, elasticache can automatically take snapshots of your redis cluster and save them to amazon S3
+  * You must have more memory available than your dataset consumes because redis forks a background process and uses copy-on-write -- fast changing datasets will cause data to be copied and consume additional memory
+  * Strongly recommended to enable backups and store for 7 or more days
+  * Can use backups to prewarm a new redis node
+  * can also migrate to a larger EC2 type by: suspend writes; take snapshot; create new redis cluster with snapshot; point app to new redis cluster
+    * You could send your writes an Amazon SQS while doing migration and then pull them into the cluster after
+
+## Auto Discovery in Memcached
+* Not necessary as node failure will result in a new node with the same DNS and most client libraries will reconnect but can be useful if you need your application to automatically add/remove nodes
+  * Some libraries support this built in
+  * Send configuration events to SNS from ElastiCache; subscribe to SNS events in app; respond to SNS event of node add/remove by running Auto Discovery code; reconfigure application list of nodes
