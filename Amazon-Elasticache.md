@@ -171,7 +171,7 @@
 # ElastiCache for Redis
 * Redis can unlock more interesting possibilities for our application due to higher-level data structures as as lists, hashes, sets and sorted sets
 * Redis composed of clusters and nodes like memcached but some important differences
-  * higher-level data structures cannot be horizontally sharded! Redis cache clusters are always single node
+  * higher-level data structures cannot be horizontally sharded (simple keys and counters can be across multiple redis clusters)! Redis cache clusters are always single node
   * replication supported for redis both for high availability and to separate read workload from write workload
     * ElastiCache for Redis primary node can have one or more replicas (up to 5 but use as few as necessary [populate a few AZs] since this will create a performance hit)
     * primary node is read/write; replica is read-only and asynchronous 
@@ -183,10 +183,40 @@
 * Not recommended as a replacement for your only data store -- better fit is DynamoDB or RDS in long-term storage scenarios
 
 * Primary read/write node with a Multi-AZ replica
-!(Redis MultiAZ Replica)[]
+!(Redis MultiAZ Replica)[https://s3.amazonaws.com/kurt2439publicimages/redis-multiaz.png]
 
+* Distributing Read/Write workload
+  * Separate read/write workloads in the app so you can scale your read workload with replicas (two redis connection handles)
+  * Only send writes to primary node
+  * Can return stale data due to asynchronous replication. Is that Okay?
+    * Yes? if only for display purposes
+    * Yes? if a cached value
+    * No? if a situation where user could have just edited the value
+    * No? if used for application logic
+    * No? if used as a lock or queue with multiple simultaneous processes accessing
+  * If NOT OK then you need to read from the primary node
 * Primary write node with read-only replica
-!(Redis Write Node with RO Replica)[]
+!(Redis Write Node with RO Replica)[https://s3.amazonaws.com/kurt2439publicimages/redis-multiaz-read.png]
 
-* Most complicated scenario! Shared primary nodes in individual clusters (only possible using key-value store) with write primary sharded node and read-only sharded replica nodes
-!(Redis sharded key-value)[]
+* Multi-AZ with Auto-Failover
+  * Failover can take several minutes depending on how in-sync the replica is
+  * Need to detect failure, suspend writes, select a read replicate and promote it to the new primary, update DNS to new IP address
+  * Application cannot write during this time! So architect to limit the impact of these types of failover events for greater overall availability
+
+* Most complicated scenario! Shared primary nodes in individual clusters (only possible using simple keys and counters) with write primary sharded node and read-only sharded replica nodes
+  * two redis handles: one for sharded primary nodes (writes) and one for sharded replicas (reads)
+  * You don't have to separate the read/write workload when sharding like this of course...
+!(Redis sharded key-value)[https://s3.amazonaws.com/kurt2439publicimages/redis-advanced-sharded.png]
+
+* Uses Cases:
+  * Game Leaderboard: sorted sets guarantee the uniqueness and ordering of elements
+  * recommendation engines: calculating recommendations requires very fast access to very large dataset. use counters for likes/dislikes and lists for products that have been liked/disliked by various users. then use "Slope One" or "Jaccardian similarity" to recommend similar items. 
+  * chat and messaging: subscribe/publish functionality. doesn't get persisted to disk. 
+    *Amazon SNS for a reliable topic-based messaging system
+  * Queues: lists can be used for this. very fast and once and only once delivery and guaranteed message ordering. But can cause problems with backup and recovery if you haven't configured persistence correctly
+    * Amazon SQS for a managed queue service is recommended!
+
+## Client Libraries
+* Unlike memcached, redis clients do not often support Consistent Hashing because the nature of the data structures must reside in a single memory image in order to perform properly!
+  * So no horizontal sharding with advanced data structures across multiple nodes
+  * "Redis Cluster" released in version 3.0 to deal with this but new and only with certain data types, certain subset of redis functionality and important caveats about data loss. 
