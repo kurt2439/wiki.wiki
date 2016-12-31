@@ -1,4 +1,5 @@
 # Elasticache
+* Based on: https://d0.awsstatic.com/whitepapers/performance-at-scale-with-amazon-elasticache.pdf
 * If you want to perform well at scale then a effective caching strategy is perhaps the biggest factor. 
   * Improve latency and throughput for read heavy workloads 
 * Can Cache:
