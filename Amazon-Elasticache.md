@@ -114,3 +114,79 @@
     * Only matters with scaling but could be important when load increases!
 
 ## Common Strategies
+* Lazy caching / lazy population / cache-aside
+  * most prevalent form of caching
+  * populate the cache only when request by the application
+    * Query received; in cache? yes-> return object no-> lookup, populate cache, return object
+  * Only contains objects the application actually requests which helps keep cache size manageable. New objects added as needed, least-accessed keys evicted by default
+  * while scaling, application automatically adds objects to the new cache nodes when the application first requests them
+  * cache expiration easily handled by deleting the cached object. on next request the object will be re-populated
+  * widely understood and supported out of the box
+* Use Case:
+  * lazy caching strategy should be used when your data is ready often but infrequently written (user profile rarely updated but accessed throughout application)
+
+* Write-through cache
+  * update cache in real time when the db is updated
+  * pro-active to avoid unnecessary cache misses for data you know is going to be accessed (top 100 game leaderboard, top 10 news stories
+  * Typically straightforward to update the cache while updating db
+* Advantages: 
+  * avoids cache misses -- can help application perform better
+  * shifts delay to user updating data which is more along user expectations where a series of cache misses can give a random user the impression your app is slow
+  * simplifies cache-expiration -- it's always up to date
+* DISAdvantages
+  * cache can be filled with unnecessary objects not being accessed. Consume extra memory and also evict more useful items from the cache
+  * lots of cache churn if certain records are updated repeatedly
+  * when cache nodes fail those objects will not be in the cache so need a way to re-populate (lazy population)
+
+* Use case:
+  * Combine with lazy caching
+    * Lazy caching caches on reads and write-through caches on writes
+  * targeted optimization for specific situations
+
+* cache-expiration
+  * can get complex quickly...no silver bullet and a whole arm of computer science aimed at this problem
+  * Always use a TTL for your cache keys (except those written by write-through caching) 
+    * Helps catch bugs where you forget to update or delete a cache key; eventually it will be removed and refreshed
+  * For rapidly changing data such as comments, leaderboards, activity streams just set a short TTL of a few seconds instead of using write-through caching or complex expiration logic. 
+    * Quick and easy to add a cache key for a query being hammered in production
+  * Russian doll caching by creating nested records of collections of cache keys by a topic (users, stories, comments in a news page)
+  * WHen in doubt just delete a cache key if you're not sure whether it's affected by a db update or not. your lazy caching will re-populate
+
+* Thundering Herd / Dog piling
+  * Many different application processes simultaneously request a cache key, get a cache miss and then each hits the same db query in parallel.
+    * Can have massive impact if the query requires ranking a large dataset for example
+  * Adding TTLs to your cache keys can exacerbate this problem (lots of users following someone, TTL expires for that users profile and then many duplicate identical queries)
+  * Also common when adding a new cache node
+  * If you use the same TTL everywhere, many objects might expire at the same time -- introduce some degree of randomness in the TTL length (+/- 2 minutes). Usually only very large sites have to worry about this but good to know about
+
+* Best solution in cases above is to pre-warm the cache
+  * Script the same request your application will make -- hitting a set of URLs or whatever
+  * cache misses will result in cache keys being populated and the new cache node will fill up
+  * run the script when adding new cache nodes but before attaching the node to your application 
+  * If you think you will do this often, you can automate by triggering the script to run whenever your app receives a cluster reconfiguration event through Amazon SNS (SImple Notification Service)
+
+* Cache (almost) everything! not just heavily hit queries or expensive calculations. Many parts of the application might benefit from this... 
+  * But beware the cases where it is not appropriate...inventory level when purchasing, or price. 
+
+# ElastiCache for Redis
+* Redis can unlock more interesting possibilities for our application due to higher-level data structures as as lists, hashes, sets and sorted sets
+* Redis composed of clusters and nodes like memcached but some important differences
+  * higher-level data structures cannot be horizontally sharded! Redis cache clusters are always single node
+  * replication supported for redis both for high availability and to separate read workload from write workload
+    * ElastiCache for Redis primary node can have one or more replicas (up to 5 but use as few as necessary [populate a few AZs] since this will create a performance hit)
+    * primary node is read/write; replica is read-only and asynchronous 
+  * Can fail over primary node automatically to a replica in a failure using the Multi-AZ feature
+    * Some data-loss is a potential downfall of redis design!
+    * Same DNS is maintained as old primary node so no code update needed
+  * Persistence supported so backup and recovery is possible but cannot completely guard against data-loss due to asynchronous nature
+
+* Not recommended as a replacement for your only data store -- better fit is DynamoDB or RDS in long-term storage scenarios
+
+* Primary read/write node with a Multi-AZ replica
+!(Redis MultiAZ Replica)[]
+
+* Primary write node with read-only replica
+!(Redis Write Node with RO Replica)[]
+
+* Most complicated scenario! Shared primary nodes in individual clusters (only possible using key-value store) with write primary sharded node and read-only sharded replica nodes
+!(Redis sharded key-value)[]
