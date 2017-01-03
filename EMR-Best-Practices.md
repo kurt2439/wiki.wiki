@@ -69,7 +69,7 @@
 * Flume and Fluentd can aggregate between copying to the final destination (S3 / HDFS)
   * S3DistCp has an aggregation feature if you are using another framework that doesn't support aggregation 
 
-* How Hadoop Proccesses Data
+* How Hadoop Processes Data
   * Hadoop splits your data (files) into multiple chunks to be passed to a single map tas. 
     * If using HDFS than that framework already has separated the data files into multiple blocks. 
     * S3 requires using HTTP range requests. Size of requests varies on EMR AMI Used. Latest uses larger chunks. HTTP requests done in parallel
@@ -79,3 +79,68 @@
     * 1 large GZIP file would be processed by 1 mapper since the file cannot be split
     * plain text or some LZO will allow your file to split into multiple chunks and process the chunks in parallel 
  
+* Best Practice: Aggregate Data Size
+  * Depends on compression: 
+    * Gzip 1-2GB since they cannot be split and only a single mapper is assigned to process your data. This also means a single thread (single mapper) is responsible for fetching data from Amazon S3 which is throughput limited.
+    * If data files can be split then 2-4GB is more suitable
+
+* Best Practice: Controller Data Aggregation Size 
+  * None of the mentioned log collectors currently support file sized aggregation only time based so creating files of the right size is trial and error to find the right aggregation period 
+
+* Best Practice: Data Compression Algorithms 
+  * Compression important for: lower storage costs; lower bandwidth costs; better data processing performance by moving less data around between storage, mappers and reducers; better processing performance by compressing data the Amazon EMR writes to disk (write less frequently)
+  * Depends on:
+    * How fast you need to compress/decompress files
+    * How much data storage space you want to save
+    * Whether the data files are so small they don't require splitting or so big that they do
+    * When possible choose native compression libraries like GZip which can perform better than the java implementations 
+  * Can also compress data in transit between mappers and reducers as well as any memory overflow to disk that happens on the mappers while they are compiling their lists
+
+* Best Practice: Data Partitioning
+  * Data partitioning is an essential optimization to your data processing workflow. Without any data partitioning in place your data processing job needs to read or scan all available data sets and apply additional filters in order to skip un-necessary data. Very time consuming and expensive approach for larger data sets. 
+  * Data partitioning lets you create unique buckets of data and eliminate the need for a data processing job to read the entire data set
+  * Depends on
+    * Data type (time series?)
+    * Data processing frequency (per hour, per day, etc)
+    * Data access and query pattern (query on time VS query on geo location) 
+  * Example: Logs that you need to process every hour then you partition on date like '/data/logs/YYYY-MM-DD/logfiles...'
+
+## Processing data with Amazon EMR
+* Picking the right instance size
+  * Depends whether load is CPU or Memory intensive
+    * Memory: m1.xlarge or m2 family have enough memory and CPU power
+    * CPU: c1.xlarge, cc1.4xlarge, cc2.4xlarge or cc2.8xlarge have suitable memory and CPU to handle
+  * Since Hadoop tries to use memory as much as possible sometimes insufficient memory can create a problem (like when performing a sort or group-by on large amount of data) -- the data spills to disk which is much slower: AVOID this by using an instance with more memory and thus improve performance
+  * Amazon EMR allows you to experiment with instance sizes. Just switch between different instance profiles and shutdown and restart the cluster to find a profile that better fits your needs
+  * Amazon EMR automatically configures each instance with the appropriate Hadoop specific configuration settings such as: Java Memory (heap ) size per daemon; number of mappers per instance; number of reducers per instance
+  
+* Pick the right number of instances for your job
+  * Depend on the size of your data set and how quickly Hadoop should process your data. 
+  * The larger the data set, the more splits Hadoop creates, which can allow Hadoop to run more tasks to process your data
+  * An optimal EMR cluster can process all mappers in parallel but this may be limited by price OR necessitated by how quickly you need to process the data. 
+  * If you cannot run all mappers for the splits of the dataset then Hadoop puts the extra splits in a queue until more mappers become available 
+  * Different instance sizes have different number of mappers they can run in parallel (m1.small runs 2 for example)
+
+* Estimating the Number of Mappers your job requires
+  * Number of mappers depends on the number of hadoop splits. If your files are smaller than the HDFS or S3 split size then the number of mappers is equal to the number of files. If your files are bigger than the split size than the number of mappers is the sum of each files / the split size. 
+    * Example: Split size of 64MB
+    * 100 files of 60MB each = 100 mappers
+    * 100 files of 80MB each = 200 mappers
+    * 2x60MB, 1x120MB, 2x10MB = 6 mappers
+  * You can also run your job on any Amazon EMR cluster and note the number of mappers calculated by Hadoop for the job. Check the JobTracker GUI or the job output. 
+
+## Amazon EMR Cluster Types
+* Two types of clusters offered: Transient and Persistent 
+* Transient shuts down when the job or the steps (series of jobs) are complete. Persistent stays running
+
+* Use Transient when:
+  * Total number of EMR processing hours is less than 24 per day and you benefit by shutting down cluster when not in use
+  * You are not using HDFS as primary data storage
+  * Your job processing is intensive, iterative data processing
+* Models to calculate should include time to setup the EMR cluster, load data from S3 and running the job 
+  * Some models using iterative data processing where you process the same data over in HDFS; then you should instead calculate the total time including transferring data from S3 to HDFS
+
+* Use Persistent when:
+  * You frequently run processing jobs where it's beneficial to keep the cluster running after the previous job
+  * Your processing jobs have input-output dependency on one another. Although it's possible to share data between two independency Amazon EMR clusters, it may be beneficial to store the result of the previous job on HDFS for the next job to process
+  * In rare (so says Amazon) cases where it is cheaper to store data in HDFS instead of S3
