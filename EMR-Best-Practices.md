@@ -144,3 +144,74 @@
   * You frequently run processing jobs where it's beneficial to keep the cluster running after the previous job
   * Your processing jobs have input-output dependency on one another. Although it's possible to share data between two independency Amazon EMR clusters, it may be beneficial to store the result of the previous job on HDFS for the next job to process
   * In rare (so says Amazon) cases where it is cheaper to store data in HDFS instead of S3
+
+## Common EMR Architectures
+* Architectural Pattern #1: Amazon S3 instead of HDFS
+  * Store data in S3 in accordance to data partitioning, data size, and compression best practices
+  * EMR nodes pull data from S3 and process it as the data downloads -- EMR does not copy the data to local disk instead the mappers open multithreaded HTTP connections to S3, pull the data and process them in streams
+  * Many benefits:
+  * S3 is highly durable data storage
+  * S3 allows you to encrypt your data at rest
+  * Using S3 instead of HDFS limits concerns around los of NameNode (no idea what this means)
+  * S3 features like security and lifecycle management
+  * S3 scales infinitely -- run as many EMR nodes as necessary to pull data in parallel to EMR nodes. Speeds up data processing without need to scale your HDFS storage. 
+  * S3 is cost effective: 100GB is 100GB whereas 100GB in HDFS with a replication factor of 2 is 200GB
+  * Can use Transient EMR clusters with S3
+  * Additional corruption protection since versioning allows you to combat corruption before data is moved to EMR cluster
+  * S3 has lifecycle management and gives you the ability to purge and delete data based on pattern and duration of time the content has been stored on S3
+  * Disadvantages too!!!!
+    * For iterative data processing jobs where data needs processing multiple times with multiple passes, this is not an effective architecture. Data is pulled from S3 over network multiple times. 
+
+* Architectural Pattern #2: S3 AND HDFS
+  * Store data in S3 according to data partitioning, data size and compression best practices
+  * Prior to running your data processing job, EMR copies data to HDFS using S3DistCp: this speeds up iterative processing since this avoids the data copy from S3 every time the EMR nodes process the data
+  * Same advantages as above
+  * You can use Transient EMR clusters even with iterative data in this architecture
+  * Disadvantages too!!
+    * Copying your data from S3 to HDFS introduces a delay to your data processing workflow -- but with iterative workloads the quicker data processing can compensate for the delay
+
+* Architectural pattern #3: HDFS and S3 as a backup storage
+  * Store data directly on HDFS, EMR nodes process the data locally and use S3DistCp to copy the data to S3 periodically 
+  * Main benefit is ability to run data processing jobs without first copying the data to the EMR nodes
+  * Disadvantages too!!
+    * Data durability -- EMR nodes use ephemeral storage so if a node dies the data is gone -- it can be replicated to other nodes but if enough nodes die then you lose the data
+    * Amazon recommends periodically backing up selected data partitions (not the entire data set at once to avoid overloading the EMR cluster) to S3 using S3DistCp
+
+* Architectural Pattern #4: Elastic Amazon EMR Cluster (Manual & Dynamic)
+  * Start EMR cluster with enough nodes to process your daily flow of data
+  * As data grows over time, you monitor the capacity (using CloudWatch) and make sure your cluster keeps up with your needs
+  * EMR exposes several CloudWatch metrics
+    * Number of mappers running
+    * Number of mappers outstanding
+    * Number of reducers running
+    * Number of reducers outstanding
+  * If you notice a large number of outstanding mappers or reducers you may need to increase your EMR cluster nodes either manually or dynamically with API, CLI or via AWS Console. 
+
+* Dynamic/Manual clusters can take advantage of the 3 different EMR node types to scale the resources appropriately:
+  * Master node: runs JobTracker and NameNode
+  * Core nodes: runs JobTracker and DataNodes
+  * Task nodes: run TaskTracker only (no HDFS, only meant for data processing: mappers and reducers)
+* Task nodes are most easily added or removed from the cluster to meet demands since they have no local data. 
+* To automate a dynamic EMR cluster, CloudWatch metric alarm threshold could trigger a SNS (Simple Notification Service) notification to an HTTP endpoint hosted on an EC2 instance or Elastic Beanstalk. This simple HTTP endpoint (customer developed) would take the HTTP notificatoin from SNS and trigger a node add/remove from EMR using the EMR API
+
+* Advantages here:
+  * Control costs by scaling according to requirements
+  * Most Hadoop architectures limit you to the resources the Hadoop nodes provide, in Amazon EMR you can control and improve processing time by adding more capacity as required. 
+
+## Optimizing for Cost with EMR and EC2
+* On-demand instances: pay for compute capacity by the hour with no required minimum commitments
+* Reserved Instances (RI): option to make low, one-time payment for each instance you want to reserve and in term receive a significant discount on the hourly usage charge for that instance
+* Spot Instances: bid for unused EC2 capacity and bring your computing cost down by paying the EC2 hourly charge at a discount
+
+* Depending on your EMR workload you can optimize costs for EMR by purchasing EC2 Reserved Instances or Spot Instances. On-Demand instances are a good option if you have a transient EMR jobs or if your EMR hourly usage is less than 17% of the time
+  * Greater than 17% EMR hourly usage could benefit from Reserved Instances! Significant discount on hourly usage charge for that instance
+  * Reserved Instances offered based on EC2 instance utilization: Light, Medium, Heavy. 
+    * Light: EMR workload that runs only a couple hours a day or a few days a week
+    * Medium: Same RI's that EC2 has offered the last few years (??) -- don't run EMR all the time and want option to shut them down (Transient Clusters)
+    * Heavy: Consistent, steady-state EMR workloads
+
+* Cost Optimization and Consideration for Spot instances
+  * Be careful with EMR on spot! While possible, and allowing you to save money on regular pricing, it has some caveats to think about
+  * If you host your Hadoop Master Node as a Spot Instance and the market price rises, causing the instance to terminate then you will lose your entire cluster. Similiarly if you lose enough core nodes then HDFS will have to spend too much time re-balancing your data or potentially lose some. Task nodes are the best option here since if those instances terminate all that will happen is Hadoop JobTracker will detect a task-processing failure (mapper or reducer tasks) and retry the failed task on a different Amazon EMR node. 
+  * You could still try running the entire EMR cluster on spot instances if you use S3 as your storage -- even losing your master or core nodes will allow you to try to re-run your processing job again later. 
+  * You can mix and match RI and spot/on-demand instances to the best cost effect
