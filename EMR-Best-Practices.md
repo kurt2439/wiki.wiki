@@ -199,6 +199,10 @@
   * Most Hadoop architectures limit you to the resources the Hadoop nodes provide, in Amazon EMR you can control and improve processing time by adding more capacity as required. 
 
 ## Optimizing for Cost with EMR and EC2
+* EMR clusters are charged by the hour! So if you only use for 5 mins, it costs you 1 hour. No sense in optimizing to save a few minutes processing time in most cases. 
+* EMR is a batch processing framework, if you need to reduce your processing time by minutes then you may be better served by frameworks like Twitter's Storm or Apache Spark. 
+* Adding more nodes to increase performance is cheaper than spending time optimizing your cluster (According to amazon)
+
 * On-demand instances: pay for compute capacity by the hour with no required minimum commitments
 * Reserved Instances (RI): option to make low, one-time payment for each instance you want to reserve and in term receive a significant discount on the hourly usage charge for that instance
 * Spot Instances: bid for unused EC2 capacity and bring your computing cost down by paying the EC2 hourly charge at a discount
