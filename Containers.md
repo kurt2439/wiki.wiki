@@ -59,3 +59,18 @@
   * facilitates "microservice" architecture which allows a service to be moved between hosts, isolated from failure of other adjacent services and protected from errand patches or software upgrades on the host system. 
 
 ## Containers in AWS
+* Elastic Beanstalk
+  * Elastic Beanstalk is a management layer for services like EC2, Relational Database Services, and Elastic Load Balancing
+  * Removes the requirement of manually launching the AWS resources required to run your application
+    * EB handles the details of capacity provisioning, load balancing, scaling, and application health monitoring
+  * You can define and configure resources programmatically using AWS APIs, eb CLI tool, CloudFormation, or AWS Management Console
+* Can also handle containerized apps and 'eb' CLI tool can be used
+  * specify
+    * container images to be deployed
+    * CPU and memory
+    * port mappings
+    * container links
+  * Elastic Beanstalk spins up a cluster and places containers across the cluster and sets up health monitors 
+  * Works well for simple deployments but not for more granular control of containers or custom application architectures
+
+* EC2 Container Service (ECS)
