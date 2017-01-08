@@ -42,3 +42,20 @@
     * less drift of packages across machines
     * more consistent, predictable, stable (hopefully) applications 
 
+* Density and Resource Efficiency 
+  * Increases in efficiency and agility through the ability to abstract applications further from underlying operating systems and hardware
+    * single service or application per container
+      * easy to upgrade/manage due to limited scope of dependencies shared between applications
+  * multiple containers on a single system that can be restricted in terms of CPU and memory use
+    * understanding needed resource capacity helps increase efficiency
+  * Scheduling allows changing number of containers running per host to achieve optimal utilization 
+  * Copy-on-write in Docker uses pointers to share files used between multiple containers and only creates a copy of the file if changed
+  * host platform agnostic and resource efficient allow increase in density of applications deployed on both VMs and physical servers
+
+* Flexibility 
+  * flexibility based on Docker containers portability, ease of deployment and small size
+  * simple method to download and install Docker containers and their subsequent applications "docker pull"
+  * standard interface makes containers easy to deploy wherever you like between different version of linux, laptops, clouds...container runs in any supported version of Linux with the Docker stack
+  * facilitates "microservice" architecture which allows a service to be moved between hosts, isolated from failure of other adjacent services and protected from errand patches or software upgrades on the host system. 
+
+## Containers in AWS
