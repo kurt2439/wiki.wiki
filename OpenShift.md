@@ -57,3 +57,19 @@
 * blog.openshift.com things to look into
   * pipelines with jenkins blog post
   * cloudbees jenkins enterprise devops
+
+* CLI provides more features than the console
+  * advanced application management
+  * inclusion in automated provisioning scripts
+```
+oc login <uri>
+oc get all # all resources in a project
+oc get bc # just get the buildconfigs for the project
+oc status
+oc describe svc/mysql # use this to describe any resource
+oc describe node <node_name_or_id>
+```
+  * oc <action> <resource_type> <resource_name_or_id>
+```
+oc create -f <file> # start a resource
+```
