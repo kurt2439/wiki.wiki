@@ -51,3 +51,9 @@
   * User and Ops ELK stacks for different split of data
 * "Scanning Containers" provided by partners which will look for outdated and vulnerable software
 * "CloudForms" is the dashboard view of metrics over OpenShift infrastructure
+
+## Development Cycle
+* Developers commit code to git, this triggers new container builds, triggers webhook to tell developers they need to approve next step in build process, test deployment done using new container image; tells developers via webhook; approve new test step; new build into production; different deploy scenarios execute
+* blog.openshift.com things to look into
+  * pipelines with jenkins blog post
+  * cloudbees jenkins enterprise devops
