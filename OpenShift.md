@@ -73,3 +73,13 @@ oc describe node <node_name_or_id>
 ```
 oc create -f <file> # start a resource
 ```
+
+* Source Images
+  * Number of built in templates for building images that support common programming language requirements
+    * PHP (CakePHP), Perl (Dancer), Python (Django), etc
+  * Uses Source to Image (S2I) to support this template creation for different programming language code
+
+* Applications
+  * Each project can have different apps, manage them separately 
+  * use 'oc new-app'
+  * Will try to create a buildconfig if you already have a docker file (but only works with simple files), or it will attempt to build the image based on application source image
