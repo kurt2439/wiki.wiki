@@ -1,5 +1,5 @@
 # RedHat OpenShift Training
-* EaSILY TURN SOURCE CODE INTO APPS WITH SOURCE-TO-IMAGE capabilities
+* Easily turn source code into container images with 'source-to-image' capabilities
 * Enterprise version of Kubernetes
 * Can run on any Paas: AWS, Google Cloud, Vmware, etc
 * Provides "application services" ready to deploy
