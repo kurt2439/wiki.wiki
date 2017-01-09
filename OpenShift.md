@@ -31,3 +31,23 @@
 * Developer Tools: 
   * SCM (git), CI/CD
 
+## Networking
+* SDN enables network spanning
+  * "real network" where machines (on premise, AWS, etc)
+  * "VxLAN Overlay" network enabled by OpenvSwitch enables communication between nodes
+* SkyDNS to resolve internal application resources: <service>.<project>.svc.cluster.local
+* Getting traffic into the container
+  * OpenShift Router (HA Proxy in a container) built in to platform. F5 BIG IP has some integration but not necessarily recommended at the moment due to complexity
+* VNID plugin: Virtual Network ID, like a VLAN
+  * Pods from different projects cant talk to pods from other projects in "multi-tenant" profile
+  * Standard is "subnet" profile which puts everything in the same VNID 0 (VLAN 0)
+  * Separate projects can talk to each other via default namespace or a merged namespace (scenario usage?)
+
+## Monitoring
+* cAdvisor is the metric collector per container (collectd-like)
+* Heapster does metric aggregation (reimann-like)
+* Hawkular takes data from Heapster and stores in Cassandra (influxdb-like)
+* ELK stack using fluentd to collect logs/data
+  * User and Ops ELK stacks for different split of data
+* "Scanning Containers" provided by partners which will look for outdated and vulnerable software
+* "CloudForms" is the dashboard view of metrics over OpenShift infrastructure
