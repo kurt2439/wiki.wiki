@@ -111,3 +111,6 @@ oc logs -f <build>
   * Validate test results: run tests created by developers in prod like env; verify source code not broken as side effect from commit
   * Check integration among multiple systems: uses integration tests to validate systems integration used by software
   * Identifies problems: alert affected teams to fix problems
+
+# Ops
+* Containers are launched with a random uid. When attempting to import docker files that reference root, this won't work
