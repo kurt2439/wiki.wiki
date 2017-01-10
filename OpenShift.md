@@ -83,3 +83,31 @@ oc create -f <file> # start a resource
   * Each project can have different apps, manage them separately 
   * use 'oc new-app'
   * Will try to create a buildconfig if you already have a docker file (but only works with simple files), or it will attempt to build the image based on application source image
+
+# Application Development
+* Port forwarding to get direct access to a port in a pod
+```
+oc port-forward -p pod_name-p <appName> localPort:8787
+```
+
+* OpenShift Logs on Master and Nodes
+  * Debug level available in /etc/sysconfig
+  * Logs/Services different on master and node. Master in HA mode will have additional services
+```
+journalctl -f -u atomic-openshift-node
+```
+  * Logging from specific pods from stdout && stderr
+```
+oc get pods
+oc logs -f <pod_id>
+
+oc get builds
+oc logs -f <build>
+```
+
+# Continuous Integration 
+* CI Features
+  * Verifies build integrity: check if source code can be pulled; build process including compiling packaging and configuring software
+  * Validate test results: run tests created by developers in prod like env; verify source code not broken as side effect from commit
+  * Check integration among multiple systems: uses integration tests to validate systems integration used by software
+  * Identifies problems: alert affected teams to fix problems
