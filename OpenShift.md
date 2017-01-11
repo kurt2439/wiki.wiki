@@ -114,3 +114,10 @@ oc logs -f <build>
 
 # Ops
 * Containers are launched with a random uid. When attempting to import docker files that reference root, this won't work
+
+# OpenShift Administration
+* Make changes to environment configs via ansible 
+  * Basic cluster definitions in /etc type yaml configs; much else about cluster state in etcd shared db across nodes
+* Resource Pruning allows you to remove old artifacts from clogging up your disk space
+  * Prune failed builds, old images, etc
+  * Uses 'oadm prune'
