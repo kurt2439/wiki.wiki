@@ -121,3 +121,17 @@ oc logs -f <build>
 * Resource Pruning allows you to remove old artifacts from clogging up your disk space
   * Prune failed builds, old images, etc
   * Uses 'oadm prune'
+
+# Security
+* Auth layer: udentifies user associated with requests to OSE API
+  * Uses info to determine whether allowed to process request
+* API Auth with Oath token via header
+* Authorization: rules (verbs like 'create' 'set' 'get') are grouped into roles, where user and groups are bound with the rules. 
+  * User logs in -> bindings find applicable roles -> roles define applicable rules
+* view the cluster policies 'oc describe clusterPolicy' 
+* view cluster policy bindings: 'oc describe clusterPolicyBindings'
+* Local policies are mapped to a specific project. They can reference cluster roles 
+* Rule chain
+  * cluster roles checked
+  * local roles checked
+  * deny by default
