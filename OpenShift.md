@@ -135,3 +135,17 @@ oc logs -f <build>
   * cluster roles checked
   * local roles checked
   * deny by default
+
+* Security Context Contraints
+  * authorization policies define what a user can do, SCC's control what pods can do:
+    * what pod can perform
+    * what pod can access
+  * Allow admins to control
+    * running privileges containers
+    * capabilities container can request to be added
+    * use of host directories as volumes
+    * selinux contexts
+    * container UIDs
+  * 'privileged' SCC: allows privileged pods; lets host directories be mounted as volumes, lets pod run as any user; lets pod run with an MCS label
+  * 'restricted' SCC: preallocated MCS label; pod to run as user in preallocated range of UIDs; no host directories can be mounted as volumes, pods cannot be run as privileged
+  * Cluster admins, nodes, build controller have access to use privileged SCC; others only restricted
