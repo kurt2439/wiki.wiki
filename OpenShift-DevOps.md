@@ -3,7 +3,6 @@
 
 # Running a OpenShift Test Cluster (Ephemeral Storage Only)
     oc cluster up
-
 * Login as admin
     oc login -u system:admin
 
