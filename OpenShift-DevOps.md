@@ -3,9 +3,8 @@
   * S2I Community Examples: https://github.com/openshift-s2i/
 
 # Running a OpenShift Test Cluster (Ephemeral Storage Only)
-```
-oc cluster up
-```
+    oc cluster up
+
   * Login as admin
 ```
 oc login -u system:admin
@@ -32,15 +31,15 @@ oc edit templates cakephp-mysql-example -n openshift
 ```
 oc status [-v]
 ```
-    * To see the status of all the resources that have been deployed or are being deployed
+  * To see the status of all the resources that have been deployed or are being deployed
 ```
 oc get all
 ```
-    * Or to see just particular resources:
+  * Or to see just particular resources:
 ```
 oc get pods
 ```
-    * If you need more detailed information about the current status of a resource you can use describe
+  * If you need more detailed information about the current status of a resource you can use describe
 ```
 oc describe pods <pod name from above>
 ```
