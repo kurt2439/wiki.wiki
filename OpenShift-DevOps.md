@@ -52,7 +52,17 @@ oc new-app jenkins-ephemeral
   * 's2i/assemble' (with executable bit) which describes how to actually build the application
   * 's2i/run' (with executable bit) which describes what process should be running at the end of the build (this means s2i ignores the 'CMD' lines in the 'Dockerfile' (I think)
 * Some other non-required files which you can see in the source-to-image link above can help you save artifacts (save-artifacts file), or print usage information (usage file) 
+* You can build the image with docker or use the openshift image builder
+  * This will create a buildconfig (i think) but you can further refine that to use different build strategies 
+```
+oc new-build  
+```
 
 ## Resources of OpenShift
 * buildconfig (bc): Explains how to build your new image, which imagestreams to register the image with
 * 
+
+## User Administration
+```
+oc get rolebindings
+```
