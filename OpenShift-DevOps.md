@@ -26,6 +26,7 @@
     oc get pods
 * If you need more detailed information about the current status of a resource you can use describe
     oc describe pods <pod name from above>
+
 ## Jenkins
 * Jenkins Build Pipelines can be created using the Jenkins Pipeline Plugin for OpenShift. When you spin up the jenkins-ephemeral template included with OpenShift then it includes a clear example
 ```
