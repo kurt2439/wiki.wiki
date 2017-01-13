@@ -4,10 +4,12 @@
 # Running a OpenShift Test Cluster (Ephemeral Storage Only)
     oc cluster up
 * Login as admin
+    
     oc login -u system:admin
 
 ## General Administration
 * Get all resources in your environment, including their current and last status
+    
     oc get all
 * Create a New Application using built in Source-to-Image images. 
   * This tries to auto-detect the runtime language in the SOURCE_FILE_LOCATION (probably a GIT repository) and use the correct S2I image to deploy the source code into the right runtime environment.
