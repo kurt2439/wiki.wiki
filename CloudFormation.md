@@ -33,3 +33,25 @@
 * You can further apply 'conditions' such as dates when the policies are valid and only against specific template URL
 * Don't use named IAM resources in stacks you intend to re-use; since IAM users are global if you remove a user from one stack, it might have unintended consequences on another where that IAM resource is still needed
 * When your template is parsed by CloudFormation, any IAM resources that are created must be acknowledged since you could be creating new resources with full permissions. You should review these resources to make sure they are as limited as possible
+* Use IAM Role to associate instances with temporary security credentials for your applications, not long term credentials like with IAM users
+### STS and IAM roles/users with CloudFormation
+* Temporary Access can be granted using Amazon STS (Simple Token Service) to use a federated identity (AD/LDAP) or Single Sign-On to get temporary access to a resource from a IAM role or user
+  * Tokens have a limited lifetime they are valid
+  * Useful when you want to grand temporary access to someone and don't want to manage their identity with an IAM User
+  * In context of CloudFormation, these temporary security token needs to work with whatever service/resource you are trying to manipulate
+
+### CloudFormation with IAM Service Role
+* By default, CloudFormation runs with the IAM user that is executing it
+  * Can change this using a IAM service role that has more limited or escalated permissions
+  * Stacks are bound to a specific IAM service role in this case
+
+## CloudTrail with CloudFormation
+* Fully supported for all API, Console, CLI calls in CloudFormation
+* Saved to a log file in a bucket in S3 which is by default server side encrypted (SSE) and persists forever
+  * Can be managed with S3 lifecycle rules
+
+## Endpoints
+* To provide lower latency, regional endpoints for CLI/API commands are supported
+* Also supports VPC endpoints which allow you to connect to a service in another VPC without NAT, VPN, Internet or Direct Connect.
+
+# Templating Specifics
