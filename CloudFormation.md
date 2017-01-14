@@ -72,3 +72,5 @@
     * Fn::Join can help you create complex strings by concatenating lookup values with literal strings
   * 'Outputs' allow you to make attributes generated during stack creation available after the resources are deployed (like perhaps load balancer IP which you might need to set to some DNS name)
     * Here again you can make use of Fn::Join to concatenate attributes and strings
+  * There are other optional but potentially important features like deletion policies, DependsOn attribute, and the ability to nest Stacks within Stacks
+
