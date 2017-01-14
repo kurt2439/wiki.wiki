@@ -25,4 +25,6 @@
 
 [[Containers]]
 
+[[CloudFormation]]
+
 [[EMR Best Practices]]
