@@ -55,3 +55,20 @@
 * Also supports VPC endpoints which allow you to connect to a service in another VPC without NAT, VPN, Internet or Direct Connect.
 
 # Templating Specifics
+* 'Resources' declaration: 'AWS::ProductIdentifier::ResourceType'
+  * 'Properties' and subproperties attribute help further define a resource where not only default values are enough
+  * These properties are often just strings but can be references or map to lists
+  * Logical Name given to resource and CloudFormation generates a physical name based on the logical name, stack and a unique ID
+  * 'Refs' or references can refer to other resources logical names or other identifiers within the template
+  * You can also use literal string names of pre-existing AWS resources. These must already exist or CloudFormation will fail
+  * You can also refer to a 'Parameter' like ' AWS::EC2::KeyPair::KeyName' which will allow you to specify in the template which key pair in your account you would like to use (and thus make the template more portable). In the CloudFormation wizard it will present a drop down list 
+  * You may need to reference a dynamic attribute of a resource in your template. You can use Fn::GetAtt to get a specific attribute of a resource in that case
+    * Fn::GetAtt takes two parameters; the logical name and the attribute to retrieve 
+  * Parameters can include a default value. If you don't provide one, it will need to be supplied at runtime
+  * You should also include some sort of value verification in your template -- for instance using a regex (AllowedPattern) to define the allowed string, or using a minimum and maximum value for a number value
+  * You can keep parameter values from being displayed in the console or logs using the "NoEcho" attribute for hiding sensitive values
+  * 'Mappings' allow you to create a "case" function where different inputs can enable a list of different values
+    * For instance you can use the "Pseudo Parameter" AWS::Region to reference the region your stack is in and then use that input to refer to a list of AMI options to choose from (using Fn::FindInMap)
+    * Fn::Join can help you create complex strings by concatenating lookup values with literal strings
+  * 'Outputs' allow you to make attributes generated during stack creation available after the resources are deployed (like perhaps load balancer IP which you might need to set to some DNS name)
+    * Here again you can make use of Fn::Join to concatenate attributes and strings
