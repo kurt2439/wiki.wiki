@@ -74,3 +74,38 @@
     * Here again you can make use of Fn::Join to concatenate attributes and strings
   * There are other optional but potentially important features like deletion policies, DependsOn attribute, and the ability to nest Stacks within Stacks
 
+## Initial Linux Config via CloudFormation
+* CloudInit scripts can be used to run some commands to install packages, enable and start services and deploy files via the "AWS::CloudFormation::Init" metadata of the EC2 instance and installation of the bootstrap cloud init scripts in the Properties/UserData of the EC2 Instance
+* Resources deployed in this manner are not re-run during a Stack Update. The cfh-hup daemon runs every 15 mins by default. So new application updates done in this manner may not roll out together, or may all happen at the same time and cause downtime
+  * In this case, us a rolling update in your auto scaling group
+
+## More about updates
+* If you are updating a mutable property in your Stack, then CloudFormation will try to use the Modify or Update API calls. 
+ * EBS backed EC2 instances can switch instance sizes by stopping and restarting IF the architecture stays the same since the AMI will not change
+  * The instance ID will be preserved but the public IP address will change 
+* If an immutable property of a resource is changed, CloudFormation must replace the resource. 
+  * So if you change the architecture type of a EC2 instance, it will refer to a different AMI, and this AMI immutable property will mean the instance must be re-launched
+  * CloudFormation will spin up the new EC2 instance, point all the resources to it, and then delete the old EC2 (known as UPDATE_CLEANUP) in a single instance scenario
+  * Auto Scaling Groups work a bit differently here -- the EC2 instance will only be updated when a new one is launched. Currently running EC2 instances will not be updated, unless you use an UpdatePolicy
+
+## Best Practices / Other Features to be aware of
+* Organize your Stacks by lifecycle and ownership. Different teams can make changes to their own areas of expertise without having to make changes to one giant stack
+  * Multi-Layer Architecture: Horizontal groups of stacks that depend on services below them
+  * Service Oriented Architecture: service with clearly defined purpose and self contained unit of functionality 
+* Use Cross Stack References to export shared resources. Don't hard code values or use parameters that need to be filled in
+  * Use the Fn::ImportValue function to refer to other stacks resources
+* Control access with IAM...Either via IAM users or have the stack run as IAM service role and perhaps grant users access to the stack
+* Be sure the resources you are launching with CloudFormation will not go over any of the AWS limits...
+* Re-use templates! You can use parameters, mappings and conditions to make them more versatile 
+* Use Nested Stacks: stacks that create other stacks by referencing other templates within your template (AWS::CloudFormation::Stack provides this)
+  * Create template for load balancer setup, reference that in all your templates. When you update the load balancer template, all other templates will get updates WHEN you do a Stack Update
+* Don't embed credentials into your templates. Use input values and the "NoEcho" property
+* Use AWS Specific Parameter Types like AWS::EC2::KeyPair::KeyName which will validate your parameter and also provide a drop down list in the console
+* Use parameter constraints
+* Validate templates using CloudFormation before using them
+* Manage resources via CloudFormation Stacks NOT making changes to individual resources
+* Create Change Sets before applying changes so you are aware of what will change
+* Use Stack Policies on critical resources to control the type of changes allowed
+* Enable CloudTrail 
+* Use revision control
+* Update your AMIs frequently to get latest security updates
