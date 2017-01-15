@@ -109,3 +109,24 @@
 * Enable CloudTrail 
 * Use revision control
 * Update your AMIs frequently to get latest security updates
+
+## Building a Continuous Delivery process with AWS CodePipline
+* Pipelines are split into stages to organize actions
+  * Each stage has at least one task
+  * Tasks perform some action with your artifacts (input to the pipeline)
+  * CodePipeline must complete all actions in a stage before processing the next stage, or processing new artifacts (inputs)
+* CodePipeline requires you to keep your source artifacts in a repository like S3, Amazon CodeCommit or Github
+  * When your source artifacts are kept in an S3 bucker, they must be zipped together!
+  * In S3 you also need to have versioning enabled
+* "Source" can/will trigger a re-start of your pipeline when it is updated
+* Artifacts can be specified as "output" to stages and given a name so that other stages can refer to them
+* Pipelines can also run a IAM service account
+* Simple Notification Service (SNS) can be used to send an e-mail or notify a user/process that a manual action needs to be taken in CodePipeline (Approval) before continuing with more steps
+* Amazon CodePipeline with CloudFormation requires you to use a 'Deploy' and specify CloudFormation as the provider then specify which action CloudFormation should take and some settings for the action
+  * CloudFormation Deploy Actions: Create or replace a change set; Create or update a stack; Delete a stack; Execute a change stack; Replace a failed stack
+  * Other properties must also be set for various actions and in various cases. Review the guide on this
+* CloudFormation Artifacts
+  * CodePipeline performs actions on artifacts
+  * CloudFormation can have the following artifacts: Stack template file; template configuration file
+  * When using S3 as source, they must be zipped together
+  * GitHub and AWS CodeCommit do not require this
