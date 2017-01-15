@@ -55,6 +55,9 @@
 * Also supports VPC endpoints which allow you to connect to a service in another VPC without NAT, VPN, Internet or Direct Connect.
 
 # Templating Specifics
+* A Stack template file defines the resources that CloudFormation provisions and configures
+* A template configuration file specifies template parameter files, a stack policy, or both
+  * This makes it easier to specify values for production and test
 * 'Resources' declaration: 'AWS::ProductIdentifier::ResourceType'
   * 'Properties' and subproperties attribute help further define a resource where not only default values are enough
   * These properties are often just strings but can be references or map to lists
