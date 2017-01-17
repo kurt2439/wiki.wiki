@@ -134,3 +134,7 @@
   * CloudFormation can have the following artifacts: Stack template file; template configuration file
   * When using S3 as source, they must be zipped together
   * GitHub and AWS CodeCommit do not require this
+* Overriding template parameters
+  * You can use dynamic values that are unknown before the start of the Pipeline with available functions
+  * Fn::GetArtifactAtt - get attributes from an input artifact like a S3 bucket name
+  * Fn::GetParam - get attributes from output from a previous stage in codepipeline. Output can be added to the zip file on s3 and retrieved by later stages 
