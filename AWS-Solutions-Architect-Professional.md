@@ -24,6 +24,7 @@
 [[Big Data Analytics Options]]
 
 [[Containers]]
+  * [[Docker]]
 
 [[CloudFormation]]
 
