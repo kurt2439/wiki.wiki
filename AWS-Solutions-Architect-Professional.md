@@ -28,6 +28,9 @@
 
 [[CloudFormation]]
 
+DevOps
+  * [[ BlueGreen Deployment ]]
+
 [[DynamoDB]]
 
 [[EMR Best Practices]]
