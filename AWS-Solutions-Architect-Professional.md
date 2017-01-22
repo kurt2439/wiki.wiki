@@ -28,4 +28,6 @@
 
 [[CloudFormation]]
 
+[[DynamoDB]]
+
 [[EMR Best Practices]]
