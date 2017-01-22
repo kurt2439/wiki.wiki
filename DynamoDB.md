@@ -18,7 +18,7 @@
   * The secondary range key may be needed where an item unique lookup cannot be done on just the hash-key
 * Ideal hash keys contains large number of distinct values, evenly distributed across the "items"
   * Prevents hot spots in the partitions where too many primary keys are stored and too much I/O 
-  * User_ID probably makes a good hash-key but 'status_code' probably does not. Anything that is not a very unique value will make a poor hash-key
+  * User_ID probably makes a good hash-key (in theory, not in reality since you would never lookup a user by "user id" but by e-mail address more likely) but 'status_code' probably does not. Anything that is not a very unique value will make a poor hash-key
 * Local and secondary indexes are supported since you don't always want to do a lookup on hash-key and range-key
   * Local secondary index means that another attribute is used as the range key along with the hash-key
     * Reads on LSI can be eventually consistent or strongly consistent
