@@ -30,6 +30,7 @@
 
 DevOps
   * [[ BlueGreen Deployment ]]
+  * [[ Jenkins on AWS ]]
 
 [[DynamoDB]]
 
