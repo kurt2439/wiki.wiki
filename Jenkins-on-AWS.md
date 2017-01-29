@@ -64,3 +64,27 @@
 ## Backups
 * Either take an EBS point-in-time snapshot of your master EBS volume which can be used to launch a new volume
   * OR backup just $JENKINS_HOME to S3 using the S3 Plugin for example
+
+## AWS Plugins
+* Amazon EC2
+• Amazon ECR
+• Amazon SNS
+• Amazon ECS
+• Amazon S3
+• AWS CloudFormation
+• AWS CodeDeploy
+• AWS CodePipeline
+• AWS CodeCommit (Note that the AWS DevOps Blog offers additional insights on how to integrate AWS CodeCommit with Jenkins)
+• AWS Device Farm
+• AWS Elastic BeanStalk
+
+## Popular Jenkins Plugins
+* SSH Slaves - Manage workers through SSH
+• JUnit - Graphical representation of your JUnit tests
+• Maven Project Plugin - Build Maven projects
+• Mailer - Email notifications for builds
+• Monitoring - Chart server information (Resource consumption, server activity, etc.) 
+• Nested View Plugin - Groups jobs into multiple levels instead of a single big list of tabs
+• Build Monitor Plugin - Visual view of your builds status
+• Dashboard View - Portal-like view for Jenkins
+• Green Balls - Changes Hudson to use green balls instead of blue for successful builds
