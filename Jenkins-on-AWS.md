@@ -22,6 +22,7 @@
 * Can be installed as a Server or Build Agent (or by default both on the same host)
 * Master handles HTTP requests
 * Worker nodes connect to a single master and handle specific build environments as well as offload resources
+  * Creates a "build farm"
 * Multiple master setup with attached worker nodes can be useful in situations with many teams using varied plugins and configurations. 
 
 ## Internals
@@ -46,6 +47,20 @@
   * Worker nodes are connected via SSH (or RMI / JWS / custom script)
 * Create AMIs for your worker nodes and your master nodes so you can easily re-deploy
 
+## Containerizing Jenkins
+* Containerization allows you to take better advantage of the ECS node resources 
+* Use the Jenkins provided docker image for the master; Jenkins CI official image for docker based JNLP worker; OR CloudBees JNLP worker nodes for Java builds
+* Persist data using "data volume containers" which are directories on a file system mounted to the same EC2 instance running in another container
+* Run as an AWS ECS Service using the docker compose file to describe how the container will run
+* Use 'Amazon ECS Plugin' to allow Jenkins Master to allow it to orchestrate starting up and tearing down workers as needed
+* General Flow
+  * Create a docker image
+  * build it with 'docker build'
+  * Tag it
+  * Push it to the Amazon ECR (EC2 Container Registry) - fully managed docker container registry
+  * write a docker compose file to describe service and container runtime resources
+  * use compose file to start an ECS service
+  * Jenkins master will also need AWS credentials to allow it to run tasks and etc in the ECS cluster
 ## Backups
 * Either take an EBS point-in-time snapshot of your master EBS volume which can be used to launch a new volume
   * OR backup just $JENKINS_HOME to S3 using the S3 Plugin for example
