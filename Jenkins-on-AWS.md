@@ -1,0 +1,51 @@
+# Jenkins on AWS
+## Continous Integration
+* Find an address bugs faster; improve software; reduce time to validate and release new software updates  
+* Cultural Component: developers learn to push code frequently
+* Automation Component: Build Service or CI: Automated builds and/or tests are run on the pushed code
+* Challenges:
+  * Maintaining single source code repository
+  * Automating building (and doing it quickly)
+  * Automating testing
+  * Testing on a clone of production environment
+  * Providing visibility of the process to the team
+  * Allowing developers to obtain the latest copy easily 
+
+## Continuous Delivery & Deployment
+* code changes are automatically built, tested and prepared to production release
+* Expands upon CI by deploying all code to a testing env, production env, or both after build stage is completed
+* Fully automates release process; no developed approval needed
+  * Product gets in front of customers more quickly
+
+## Jenkins
+* Available on the AWS Marketplace; widely documented; very well integrated; plugins for many AWS services
+* Can be installed as a Server or Build Agent (or by default both on the same host)
+* Master handles HTTP requests
+* Worker nodes connect to a single master and handle specific build environments as well as offload resources
+* Multiple master setup with attached worker nodes can be useful in situations with many teams using varied plugins and configurations. 
+
+## Internals
+* HTTP request opens 3 threads; SSH and Java Web Start (JWS) open 2 threads
+* Master nodes maintain build logs and settings
+
+
+## Architecting Jenkins
+* All configuration stored in $JENKINS_HOME location; not in a database so this file system has to be synced
+  * Elastic File System -- decouple configuration storage from jenkins node (create mount targets in VPC for each AZ where a Jenkins Master could run)
+  * CloudBees High Availability Plugin to aid in syncing configurations across Jenkins Masters
+* With single master setup, you could use CloudWatch to monitor server status and re-deploy when needed
+* Runs on Linux or Windows
+* Worker nodes probably need more disk space than master since this is where the build happens
+  * When using worker nodes / slave agents be sure to set the "# of executers" on the master to 0
+* Benchmark your builds and access so you know which instance size to use
+  * Burstable instance could work well with smaller requirements
+  * Spot instances can be great for this sort of asynchronous workload (EC2 Fleet Plugin)
+* TLS can be enabled at the ELB level (and AWS Certificate Manager to provide a certificate)
+* User Authentication via Jenkins user database; AD (ActiveDirectory plugin); AWS Directory Service / OpenLDAP (LDAP plugin)
+* Security Groups must allow port 8080 for the management interface and SSH at least to manage the node
+  * Worker nodes are connected via SSH (or RMI / JWS / custom script)
+* Create AMIs for your worker nodes and your master nodes so you can easily re-deploy
+
+## Backups
+* Either take an EBS point-in-time snapshot of your master EBS volume which can be used to launch a new volume
+  * OR backup just $JENKINS_HOME to S3 using the S3 Plugin for example
