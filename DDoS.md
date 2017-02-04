@@ -1,4 +1,5 @@
 # DDoS
+* Based on https://d0.awsstatic.com/whitepapers/Security/DDoS_White_Paper.pdf
 * DDos attacks most common at infrastructure layer (3, 4: Network, transport) and application layer (6, 7: Presentation, Application)
 * Infrastructure Layer Attacks
   * UDP reflection: spoof the source of a UDP request than sends larger payload to the spoofed destination address.
@@ -94,3 +95,10 @@
     * Use Amazon API Gateway, a fully managed gateway service, so you don't have to expose public facing APIs to to DDoS attacks
     * Integrated with CloudFront so you get all the CloudFront protections for free
     * Protect backend with burst-rate limits for each method in your REST-API
+
+## Operation Best Practices
+* Visibility: increase this by monitoring key metrics with CloudWatch, collect and monitor log files, set alarms, automatically react to changes in AWS environment. 
+  * HTTP Floods may increase EC2 Cpu and network utlization metrics, as well as other metrics you can monitor relating to queue length and failures rates on the ELB or CloudFront (then scale out/up or block malicious traffic in WAF)
+  * FLowLogs can help you monitor for network anomalies and DDoS attack vectors (then block in Network ACL)
+* Support: have a plan in place to help you deal with DDoS events. Amazon has support plans that can help...
+  
