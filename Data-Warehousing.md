@@ -59,3 +59,14 @@
       * Lambda can process data directly from kinesis streams or IoT data
       * Amazon Kinesis Client Library (KCL) gives more flexibility than Lambda in batching incoming data for further processing. Also can do extensive customizations and transformations in processing logic
       * Kinesis Firehouse is easiest way to load data directly into AWS Redshift from streaming data. Define batching rules with Firehouse and let it run. Use existing BI tools to gain near real-time insight
+* Analyze and Visualize data
+  * SQL Workbench with ANSI SQL on Redshift
+  * 3rd Party BI Tools on Redshift
+  * Amazon Quicksite: Create visualizations, perform adhoc analysis, quickly get business insights from data. Integrated with Redshift
+  * With S3 popular to use Apache Spark notebooks on ElasticMapReduce to analyze and visualize: run SQL or execute custom code in Python or Scala
+  * Apache Zeppelin is an open source BI solution you can run on EMR to visualize data in S3 using spark SQL. Also works on Redshift.
+* Review:
+  * Collection: S3, Kinesis, DynamoDB, RDS (Aurora?)
+  * Event Processing: Lambda, KCL apps, Kinesis Firehouse, 
+  * Data Processing: EMR, Amazon Machine Learning
+  * Analysis: Redshift, Quicksite
