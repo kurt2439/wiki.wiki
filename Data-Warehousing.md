@@ -1,4 +1,5 @@
 # Redshift
+* https://d0.awsstatic.com/whitepapers/enterprise-data-warehousing-on-aws.pdf
 * Fast, fully managed, petabyte scale datawarehousing solution that makes it simple cost-effective to analyze large volumes of data using existing Business Intelligence tools. 
 * Columnar data warehousing engine with Massively Parallel Processing (MPP)
 
