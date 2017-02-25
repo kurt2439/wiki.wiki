@@ -85,3 +85,63 @@
 * Massively Parallel Processing architecture: redshift, druid, teradata aster, vertica, GreenPlum
   * Improve performance just by adding nodes
   * Also supported by frameworks like Hadoop and Spark
+
+## Redshift Deep Dive!
+* Columnar MPP based on ANSI SQL: popular choice for datawarehouses and data marts
+* Automatically provision, configure, monitor, secure, backup in minutes for petabyte scale data warehouse
+* Performance!
+  * columnar storage, data compression, zone maps to reduce amount of I/O needed to perform queries
+  * interleaves sorting enabled fast performance without overhead of maintaining indexes or projections
+  * MPP to take advantage of all resources by parallelizing and distributing sql queries
+  * underlying hardware built for high performance with local attached storage for maximizing throughput between CPU and drives and 10Gb network mesh between cluster nodes
+  * Dense Compute (DC) or Dense Storage (DS) options available
+  * Continous Deployment of software updates by Amazon
+* Durability and Availability!
+  * Redshift automatically detects and replaces any failed node in your data warehouse cluster. Replacement node available immediately and loads most frequently accessed data first so you can resume querying ASAP.
+    * Uses data from another node (data mirroring in background)
+    * Cluster in read-only mode until a replacement node is provisioned and added to the cluster (typically takes minutes)
+  * Only one AZ but you can create a mirror and self manage replication and failover
+  * Can keep copies of backups in multiple Regions
+* Scalability and Elasticity!
+  * Single node with 160GB to many nodes with a petabyte or more of compressed data
+  * re-scaling cluster puts old one in read-only mode, node cluster spun up and data copied. You can keep querying the old and you only pay for the active cluster. Queries automatically redirected to new cluster and old one removed when it's ready. 
+* Interfaces!
+  * JDBC/ODBC drivers
+  * validated integrations with BI and ETL vendors with load and unload executing in parallel to and from multiple resources like S3, EMR, DynamoDB
+* Security
+  * HTTPS available
+  * Can be run in a VPC for network security
+  * Data can only be accessed from a leader node
+  * CloudTrail to monitor access
+  * each block encrypted with hardware accelerated AES-256 during write to disk -- low level encryption so even intermediate query results are encrypted
+  * Since data is also encrypted at rest and backups leave the data as is, backups are encrypted.
+  * Keys managed by Redshift unless you choose to use a HSM or manage them yourself with AWS KMS (key management service)
+* Cost
+  * based on size and number of nodes in the cluster
+  * free backup to s3 up to the total storage provisioned in your cluster. if you terminate or do more, you have to pay for it
+  * no data transfer fee between S3 and and Redshift
+
+## Ideal Usage Patterns
+* Enterprise BI and reporting
+* Analyze global sales for multiple products
+* store historical stock trade data 
+* analyze ad impressions and clicks
+* aggregate gaming data
+* analyze social trends
+* measure clinical quality, operation efficiency, and financial performance in health care
+
+## Anti Patterns!
+* small datasets: parallel processing shows big gains at no less than 100GB or you might want to use Amazon RDS
+* OLTP: Redshift is an analytic not a transactional database. Choose RDS or NoSQL instead
+* Unstructured Data: Must work with default schema. Perform ETL on EMR and to prepare data for Redshift. You can use JSON key:value pairs and use native JSON functions in your queries
+* BLOB data: best kept in S3 and keep reference in Redshift
+
+## Popular Workflow
+* Get data from different sources in S3
+* Use EMR to transform and cleanse data. EMR has built in S3 integration with parallel threads to and from S3
+* Use spot instances during the night to get new data into the system (if no one needs to use the data then). You can start bidding low then increase during the night if you aren't completing your job. If you hit a certain point, pay the on demand instance price
+* Each source might have different transformation model: use separate EMR cluster for each transformation
+* transformation jobs load clean, ready data back into S3
+* Redshift loads data from s3 with parallel threads
+* Readshift loads, sorts, distributes, and compresses the data into its table so queries can be done efficiently
+* Visualize with Quicksite or another visualization platform
