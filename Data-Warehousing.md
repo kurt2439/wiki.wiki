@@ -1,0 +1,61 @@
+# Redshift
+* Fast, fully managed, petabyte scale datawarehousing solution that makes it simple cost-effective to analyze large volumes of data using existing Business Intelligence tools. 
+* Columnar data warehousing engine with Massively Parallel Processing (MPP)
+
+## What is a datawarehouse?
+* Central repository of information coming from one or more sources: transactional systems and other relational databases contained structured, semi-structered or unstructured data.
+* Data is processed, transformed and ingested at a constant pace
+* Users: data scientists, business decision makers, business analysts
+* Tools: BI tools, SQL Clients, Spreasheets
+
+## Differences between Datawarehousing DBs vs OLTP (Online Transaction Processing) DBs
+* Datawarehouse DB:
+  * Batched writes
+  * High volumes of reads
+  * Generally denormalized data like Star or Snowflake scheme due to data throughput requirements
+* OLTP DB:
+  * Continuous write
+  * High volume of small reads
+  * Largely normalized due to high transaction throughput
+
+## Analytics Architecture
+* Analytics pipelines must handled large volumes of incoming data from heterogenous sources like databases, applications and devices
+* Analytics Pipeline stages:
+  * Collect data
+  * Store data 
+  * Process the data
+  * Analyze and visualize the data
+* Data Collection: Types of data
+  * Transactional logs
+    * Stored in RDBMS (complex joins, multi table row trx) or NoSQL (not well structured or schema changes often) 
+  * Log data
+    * Troubleshoot issues, perform analytics, audits based on log data. Can be stored on S3
+  * Streaming data
+    * Collect store and process continuously - Amazon Kinesis
+  * IoT data
+    * Capture device data and get intelligence from it. Work well to combine Lambda, Kinesis, S3, Machine Learning and DynamoDB to create applications without any infrastructure that can gather, process, analyze and act.
+* Data Processing: Analyze collected information for intelligence to help you grow your business. Load your raw data into a data warehouse
+  * OLAP: Online Analytic Processing (Generally batch based). Decouple this from OLTP and your OLTP workload will not be as affected by data processing
+  * OLTP: Online Transaction Processing (generally real-time). Not well suited for batch processing.
+* Types of Batch processing:
+  * Extract Transform Load (ETL):
+    * pull data from multiple sources into data warehouse
+    * continously ongoing process with well-defined workflow: extracted, then cleansed/enriched/transformed before being store in datawarehouse
+    * Hadoop frameworks like Apache Pig and Apache Hive commonly used to perform transformations on large volumes of data
+  * Extract Load Transform (ELT):
+    * Do transformation on the datawarehouse db when target system is powerful enough to handle this
+    * Redshift is highly efficient in doing transformation so often used in ELT
+  * OLAP: Online Analytical Processing
+    * Store aggregated historical information in multi-dimensional schemas
+    * Widely used in data mining
+    * Extract data and spot trends on multiple dimensions 
+    * Redshift optimized for fast joins to often used in OLAP systems
+* Types of Real-time processing:
+  * Amazon Kinesis can capture and store streaming data
+    * Can process data sequently and incrementally on a record by record basis or over sliding time windows
+    * can use processed data for wide variety of analytics like correlations, aggregations, filtering and sampling
+    * Info derived from real-time processing gives companies visibility into many aspects of their business and customer activity like service usage, server activity, website clicks, geolocation of devices/people/physical goods and can respond to emerging situations
+    * Requires highly concurrent and scaling processing layer
+      * Lambda can process data directly from kinesis streams or IoT data
+      * Amazon Kinesis Client Library (KCL) gives more flexibility than Lambda in batching incoming data for further processing. Also can do extensive customizations and transformations in processing logic
+      * Kinesis Firehouse is easiest way to load data directly into AWS Redshift from streaming data. Define batching rules with Firehouse and let it run. Use existing BI tools to gain near real-time insight
