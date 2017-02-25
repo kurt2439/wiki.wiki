@@ -22,6 +22,7 @@
 [[Amazon Elasticache]]
 
 [[Big Data Analytics Options]]
+  * [[Data Warehousing]]
 
 [[Containers]]
   * [[Docker]]
