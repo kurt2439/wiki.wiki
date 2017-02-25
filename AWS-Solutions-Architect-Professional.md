@@ -34,6 +34,7 @@ Network
 
 DevOps
   * [[ BlueGreen Deployment ]]
+  * [[ Deployment Options on AWS]]
   * [[ Jenkins on AWS ]]
 
 [[DynamoDB]]
