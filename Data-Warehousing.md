@@ -70,3 +70,18 @@
   * Event Processing: Lambda, KCL apps, Kinesis Firehouse, 
   * Data Processing: EMR, Amazon Machine Learning
   * Analysis: Redshift, Quicksite
+
+## Data Storage in DB Engines
+* Row oriented databases: MSSQL, MySQL, Oracle, PostgresQL
+  * Better suited for OLTP than OLAP
+  * Every query has to read through all of the columns for all of the rows in the block that satisfies that query predicate, including columns you didn't choose. Significant performance bottleneck in Datawarehouse where your tables have more columns but queries only use a few
+  * Number of techniques used to make these perform better with analytics: building materialized views, creating pre-aggregated rollup tables, building indexes on all possible predicate combinations, implementing data partitioning to levarage partition pruning by query optimizer, performing index based joins
+  * Limited by resources on single machines. "Data marts" (segmenting certain data into different silos) helps by using functional sharding
+* Column Orientied Databases: Redshift, Vertica, Teradata Aster, Druid
+  * Each column into its own set of physical blocks: 
+    * more I/O efficient for read only queries since only have to read columns in query from disk/memory
+    * also high compression since each column data is the same and less I/O since that results in more data per block
+  * Better choice for Datawarehousing
+* Massively Parallel Processing architecture: redshift, druid, teradata aster, vertica, GreenPlum
+  * Improve performance just by adding nodes
+  * Also supported by frameworks like Hadoop and Spark
