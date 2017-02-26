@@ -34,8 +34,9 @@ Network
 
 DevOps
   * [[ BlueGreen Deployment ]]
-  * [[ Deployment Options on AWS]]
+  * [[ Deployment Options on AWS]] NO NOTES
   * [[ Jenkins on AWS ]]
+  * [[ Managing Infrastructure at Scale]] NO NOTES
 
 [[DynamoDB]]
 
